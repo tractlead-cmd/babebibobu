@@ -884,22 +884,28 @@
     </button>
 
     <!-- TITLE ROTATION SCRIPT -->
-    <script>
-        const titles = [
-            "CyraShift | B2B Data Solutions",
-            "Architects Email List | CyraShift",
-            "US B2B Email Database | CyraShift",
-            "Targeted B2B Leads | CyraShift",
-            "Tailored Email Lists | CyraShift"
-        ];
-        let titleIndex = 0;
+<script>
+    const titles = [
+        "CyraShift | B2B Data Solutions",
+        "Real Estate Email List | CyraShift",
+        "Physicians Email List | CyraShift",
+        "Architects Email List | CyraShift",
+        "CEO & Founders Email List | CyraShift",
+        "Dentists Email List | CyraShift",
+        "IT Decision Makers List | CyraShift",
+        "CPAs & Accountants Email List | CyraShift",
+        "Attorneys & Law Firms List | CyraShift",
+        "Manufacturing Email Database | CyraShift",
+        "US B2B Email Database | CyraShift",
+        "Tailored B2B Email Lists | CyraShift"
+    ];
+    let titleIndex = 0;
 
-        setInterval(() => {
-            titleIndex = (titleIndex + 1) % titles.length;
-            document.title = titles[titleIndex];
-        }, 4500);
-    </script>
-
+    setInterval(() => {
+        titleIndex = (titleIndex + 1) % titles.length;
+        document.title = titles[titleIndex];
+    }, 4000);
+</script>
     <!-- DYNAMIC COPYRIGHT SCRIPT -->
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
