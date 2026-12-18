@@ -1156,7 +1156,7 @@
 
                     stars = Array.from({ length: count }, (_, i) => {
                         const dir = i % 2 === 0 ? 1 : -1;
-                        const speed = (0.14 + Math.random() * 0.34) * dir;
+                        const speed = (0.06 + Math.random() * 0.14) * dir;
                         const isGold = Math.random() < 0.36;
                         const isSparkle = isGold || Math.random() < 0.42;
                         return {
