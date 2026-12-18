@@ -1098,7 +1098,7 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            // 0. ANIMATED STARFIELD (4-POINT SPARKLE STARS + DUST + SHOOTING STARS)
+            // 0. ANIMATED STARFIELD (DENSE SMALL 4-POINT STARS + DUST + SHOOTING STARS)
             (function initStarfield() {
                 const canvas = document.getElementById("dbStarfield");
                 if (!canvas) return;
@@ -1140,16 +1140,16 @@
                     canvas.height = Math.floor(height * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                    const count = Math.min(360, Math.max(160, Math.floor((width * height) / 4800)));
+                    const count = Math.min(680, Math.max(320, Math.floor((width * height) / 2400)));
                     stars = Array.from({ length: count }, (_, i) => {
                         const dir = i % 2 === 0 ? 1 : -1;
-                        const speed = (0.14 + Math.random() * 0.36) * dir;
+                        const speed = (0.14 + Math.random() * 0.34) * dir;
                         const isGold = Math.random() < 0.34;
-                        const isSparkle = isGold || Math.random() < 0.38;
+                        const isSparkle = isGold || Math.random() < 0.32;
                         return {
                             x: Math.random() * width,
                             y: Math.random() * height,
-                            r: isSparkle ? 1.8 + Math.random() * 2.4 : 0.75 + Math.random() * 1.15,
+                            r: isSparkle ? 1.15 + Math.random() * 1.35 : 0.55 + Math.random() * 0.75,
                             speed,
                             alpha: 0.42 + Math.random() * 0.58,
                             phase: Math.random() * Math.PI * 2,
@@ -1179,8 +1179,8 @@
 
                     for (const s of stars) {
                         s.x += s.speed;
-                        if (s.x > width + 14) s.x = -14;
-                        if (s.x < -14) s.x = width + 14;
+                        if (s.x > width + 12) s.x = -12;
+                        if (s.x < -12) s.x = width + 12;
 
                         s.rotation += s.spin;
                         const twinkle = 0.65 + 0.35 * Math.sin(now * 0.0022 + s.phase);
@@ -1191,10 +1191,10 @@
                             : `rgba(255, 255, 255, ${currentAlpha * 0.85})`;
 
                         if (s.shape === "sparkle") {
-                            drawFourPointStar(s.x, s.y, s.r * 2.0, s.r * 0.34, s.rotation);
+                            drawFourPointStar(s.x, s.y, s.r * 1.55, s.r * 0.32, s.rotation);
                         } else {
                             ctx.beginPath();
-                            ctx.arc(s.x, s.y, s.r * 0.65, 0, Math.PI * 2);
+                            ctx.arc(s.x, s.y, s.r * 0.6, 0, Math.PI * 2);
                             ctx.fill();
                         }
                     }
@@ -1220,11 +1220,11 @@
                         ctx.moveTo(st.x, st.y);
                         ctx.lineTo(tailX, tailY);
                         ctx.strokeStyle = grad;
-                        ctx.lineWidth = 2.2;
+                        ctx.lineWidth = 2.0;
                         ctx.stroke();
 
                         ctx.fillStyle = `rgba(255, 236, 166, ${alpha})`;
-                        drawFourPointStar(st.x, st.y, 6.2, 1.2, now * 0.012);
+                        drawFourPointStar(st.x, st.y, 4.5, 0.9, now * 0.012);
 
                         return st.life < st.maxLife;
                     });
