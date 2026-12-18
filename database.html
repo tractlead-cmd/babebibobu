@@ -267,7 +267,7 @@
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            background: linear-gradient(135deg, rgba(25, 25, 25, 0.86), rgba(15, 15, 15, 0.88));
+            background: linear-gradient(135deg, rgba(25, 25, 25, 0.94), rgba(15, 15, 15, 0.95));
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
             cursor: pointer;
             transition:
@@ -1098,7 +1098,7 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            // 0. ANIMATED STARFIELD (LEFT <-> RIGHT + SHOOTING STARS)
+            // 0. ANIMATED STARFIELD (4-POINT SPARKLE STARS + DUST + SHOOTING STARS)
             (function initStarfield() {
                 const canvas = document.getElementById("dbStarfield");
                 if (!canvas) return;
@@ -1111,6 +1111,27 @@
                 let shootingStars = [];
                 let lastShot = 0;
 
+                function drawFourPointStar(x, y, outerR, innerR, rotation) {
+                    const spikes = 4;
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.beginPath();
+
+                    for (let i = 0; i < spikes * 2; i++) {
+                        const radius = i % 2 === 0 ? outerR : innerR;
+                        const angle = (i * Math.PI) / spikes;
+                        const px = Math.cos(angle) * radius;
+                        const py = Math.sin(angle) * radius;
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+
                 function resize() {
                     const dpr = Math.min(window.devicePixelRatio || 1, 2);
                     width = window.innerWidth;
@@ -1119,18 +1140,23 @@
                     canvas.height = Math.floor(height * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                    const count = Math.min(900, Math.max(450, Math.floor((width * height) / 2200)));
+                    const count = Math.min(360, Math.max(160, Math.floor((width * height) / 4800)));
                     stars = Array.from({ length: count }, (_, i) => {
                         const dir = i % 2 === 0 ? 1 : -1;
                         const speed = (0.14 + Math.random() * 0.36) * dir;
+                        const isGold = Math.random() < 0.34;
+                        const isSparkle = isGold || Math.random() < 0.38;
                         return {
                             x: Math.random() * width,
                             y: Math.random() * height,
-                            r: 1.0 + Math.random() * 2.2,
+                            r: isSparkle ? 1.8 + Math.random() * 2.4 : 0.75 + Math.random() * 1.15,
                             speed,
-                            alpha: 0.55 + Math.random() * 0.45,
+                            alpha: 0.42 + Math.random() * 0.58,
                             phase: Math.random() * Math.PI * 2,
-                            gold: Math.random() < 0.28
+                            rotation: Math.random() * Math.PI,
+                            spin: (Math.random() - 0.5) * 0.005,
+                            shape: isSparkle ? "sparkle" : "dot",
+                            gold: isGold
                         };
                     });
                 }
@@ -1153,19 +1179,27 @@
 
                     for (const s of stars) {
                         s.x += s.speed;
-                        if (s.x > width + 8) s.x = -8;
-                        if (s.x < -8) s.x = width + 8;
+                        if (s.x > width + 14) s.x = -14;
+                        if (s.x < -14) s.x = width + 14;
 
+                        s.rotation += s.spin;
                         const twinkle = 0.65 + 0.35 * Math.sin(now * 0.0022 + s.phase);
-                        ctx.beginPath();
-                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        const currentAlpha = s.alpha * twinkle;
+
                         ctx.fillStyle = s.gold
-                            ? `rgba(246, 196, 59, ${s.alpha * twinkle})`
-                            : `rgba(255, 255, 255, ${s.alpha * twinkle * 0.78})`;
-                        ctx.fill();
+                            ? `rgba(246, 196, 59, ${currentAlpha})`
+                            : `rgba(255, 255, 255, ${currentAlpha * 0.85})`;
+
+                        if (s.shape === "sparkle") {
+                            drawFourPointStar(s.x, s.y, s.r * 2.0, s.r * 0.34, s.rotation);
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, s.r * 0.65, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
                     }
 
-                    if (now - lastShot > 1200 + Math.random() * 1800 && shootingStars.length < 4) {
+                    if (now - lastShot > 2400 + Math.random() * 2800 && shootingStars.length < 3) {
                         spawnShootingStar(now);
                     }
 
@@ -1175,8 +1209,8 @@
                         st.life += 1;
 
                         const alpha = Math.sin((st.life / st.maxLife) * Math.PI);
-                        const tailX = st.x - st.vx * 9;
-                        const tailY = st.y - st.vy * 9;
+                        const tailX = st.x - st.vx * 10;
+                        const tailY = st.y - st.vy * 10;
 
                         const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
                         grad.addColorStop(0, `rgba(255, 225, 122, ${alpha})`);
@@ -1188,6 +1222,9 @@
                         ctx.strokeStyle = grad;
                         ctx.lineWidth = 2.2;
                         ctx.stroke();
+
+                        ctx.fillStyle = `rgba(255, 236, 166, ${alpha})`;
+                        drawFourPointStar(st.x, st.y, 6.2, 1.2, now * 0.012);
 
                         return st.life < st.maxLife;
                     });
