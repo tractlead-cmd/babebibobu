@@ -1119,7 +1119,7 @@
                     canvas.height = Math.floor(height * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                    const count = Math.min(160, Math.floor((width * height) / 12000));
+                    const count = Math.min(350, Math.floor((width * height) / 6500));
                     stars = Array.from({ length: count }, (_, i) => {
                         const dir = i % 2 === 0 ? 1 : -1;
                         const speed = (0.14 + Math.random() * 0.36) * dir;
