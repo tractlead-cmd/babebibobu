@@ -248,7 +248,7 @@
             white-space: nowrap;
         }
 
-        /* DATABASE CARDS */
+        /* DATABASE CARDS (PATTERN 4: PREMIUM ACTION-ORIENTED) */
 
         .db-grid {
             display: grid;
@@ -258,17 +258,17 @@
 
         .db-card {
             min-width: 0;
-            min-height: 132px;
-            padding: 20px 19px;
+            min-height: 152px;
+            padding: 20px 21px;
             display: flex;
-            align-items: center;
-            gap: 19px;
+            align-items: flex-start;
+            gap: 18px;
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.09);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            background: linear-gradient(135deg,rgba(25,25,25,0.95),rgba(17,17,17,0.95));
-            box-shadow: 0 5px 18px rgba(0,0,0,0.22);
+            background: linear-gradient(135deg, rgba(25, 25, 25, 0.96), rgba(15, 15, 15, 0.96));
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
             cursor: pointer;
             transition:
                 transform 0.3s ease,
@@ -281,7 +281,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 0% 50%,rgba(239,185,35,0.09),transparent 65%);
+            background: radial-gradient(circle at 0% 50%, rgba(239, 185, 35, 0.11), transparent 65%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
@@ -289,9 +289,9 @@
 
         .db-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(239,188,47,0.55);
-            background: linear-gradient(135deg,rgba(32,32,32,0.97),rgba(20,20,20,0.97));
-            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            border-color: rgba(246, 196, 59, 0.72);
+            background: linear-gradient(135deg, rgba(34, 31, 22, 0.98), rgba(18, 17, 13, 0.98));
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(246, 196, 59, 0.18);
         }
 
         .db-card:hover::before {
@@ -299,13 +299,14 @@
         }
 
         .db-card-icon {
-            width: 55px;
-            height: 55px;
+            width: 52px;
+            height: 52px;
+            margin-top: 2px;
             flex-shrink: 0;
             color: #efb82e;
             position: relative;
             z-index: 1;
-            filter: drop-shadow(0 2px 8px rgba(236,176,27,0.13));
+            filter: drop-shadow(0 2px 8px rgba(236, 176, 27, 0.16));
         }
 
         .db-card-content {
@@ -313,38 +314,95 @@
             flex: 1;
             position: relative;
             z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
 
         .db-card-content h3 {
-            color: #f5f5f5;
-            font-size: 15px;
+            color: #ffffff;
+            font-size: 15.5px;
             font-weight: 750;
-            line-height: 1.35;
-            margin-bottom: 4px;
+            line-height: 1.3;
+            margin: 0;
         }
 
-        .db-card-content p {
-            color: #bdbdbd;
-            font-size: 13px;
-            line-height: 1.4;
+        .db-card-sub {
+            color: #b5b5b5;
+            font-size: 12.5px;
+            line-height: 1.35;
+            margin: 0;
+        }
+
+        .db-card-count {
+            color: #f6c43b;
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.3;
+            margin-top: 2px;
+        }
+
+        .db-card-freshness {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #cfcfcf;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        .db-card-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2ecc71;
+            box-shadow: 0 0 8px rgba(46, 204, 113, 0.7);
+            flex-shrink: 0;
+        }
+
+        .db-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .db-card-format {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #d6d6d6;
+            font-size: 11px;
+            font-weight: 650;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
         }
 
         .db-card-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            margin-top: 16px;
-            float: right;
-            color: #f6c32f;
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid rgba(246, 196, 59, 0.65);
+            background: rgba(246, 196, 59, 0.08);
+            color: #ffe17a;
             text-decoration: none;
             font-size: 12px;
             font-weight: 700;
-            transition: gap 0.25s ease;
+            white-space: nowrap;
+            transition: background 0.25s ease, color 0.25s ease, gap 0.25s ease;
         }
 
+        .db-card:hover .db-card-link,
         .db-card-link:hover {
-            gap: 11px;
-            color: #ffe17a;
+            gap: 9px;
+            background: linear-gradient(135deg, #ffe17a, #e8a900);
+            color: #111111;
         }
 
         /* PAGINATION CONTROLS */
@@ -1061,7 +1119,7 @@
                     canvas.height = Math.floor(height * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                    const count = Math.min(240, Math.floor((width * height) / 12000));
+                    const count = Math.min(160, Math.floor((width * height) / 12000));
                     stars = Array.from({ length: count }, (_, i) => {
                         const dir = i % 2 === 0 ? 1 : -1;
                         const speed = (0.14 + Math.random() * 0.36) * dir;
@@ -1107,7 +1165,7 @@
                         ctx.fill();
                     }
 
-                    if (now - lastShot > 2700 + Math.random() * 3400 && shootingStars.length < 2) {
+                    if (now - lastShot > 3200 + Math.random() * 3400 && shootingStars.length < 2) {
                         spawnShootingStar(now);
                     }
 
@@ -1348,13 +1406,26 @@
                     gridEl.classList.add("is-rotating");
                 }
                 gridEl.innerHTML = list.map(function (db) {
+                    const contacts = db.contacts || "100,000+";
+                    const updatedLabel = (db.updated || "Monthly").toLowerCase().startsWith("updated")
+                        ? db.updated
+                        : `Updated ${db.updated || "Monthly"}`;
+
                     return `
                         <article class="db-card" data-industry="${db.name}" data-search="${db.keywords}">
                             ${ICONS[db.icon] || ICONS.building}
                             <div class="db-card-content">
                                 <h3>${db.name}</h3>
-                                <p>Business Contacts</p>
-                                <a href="index.html#contact" class="db-card-link">View Details →</a>
+                                <p class="db-card-sub">Business Contacts</p>
+                                <div class="db-card-count">${contacts} Verified Contacts</div>
+                                <div class="db-card-freshness">
+                                    <span class="db-card-dot" aria-hidden="true"></span>
+                                    <span>${updatedLabel}</span>
+                                </div>
+                                <div class="db-card-footer">
+                                    <span class="db-card-format">XLSX / CSV</span>
+                                    <a href="index.html#contact" class="db-card-link">View Database →</a>
+                                </div>
                             </div>
                         </article>
                     `;
