@@ -1400,6 +1400,28 @@
         startAutoPlay();
     });
     </script>
+
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const wrap = document.querySelector(".hero-button-wrap");
+    const btn = document.querySelector(".browse-db-btn");
+    if (!wrap || !btn) return;
+
+    document.addEventListener("mousemove", (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const pad = 12;
+        const nearButton =
+            e.clientX >= rect.left - pad &&
+            e.clientX <= rect.right + pad &&
+            e.clientY >= rect.top - pad &&
+            e.clientY <= rect.bottom + pad;
+
+        btn.style.pointerEvents = nearButton ? "auto" : "none";
+    });
+});
+</script>
+    
             
 </body>
 </html>
