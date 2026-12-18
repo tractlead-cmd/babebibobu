@@ -1950,7 +1950,7 @@ button:hover ~ .custom-cursor {
     position: fixed;
     bottom: 25px;
     left: 25px;
-    z-index: 9995;
+    z-index: 9996;
 }
 
 .browse-db-btn {
@@ -1967,6 +1967,12 @@ button:hover ~ .custom-cursor {
         0 0 15px rgba(255,215,0,0.25),
         0 0 35px rgba(255,215,0,0.10);
     transition: all 0.35s ease;
+   pointer-events: none;
+}
+
+.hero-button-wrap:hover .browse-db-btn,
+.browse-db-btn:hover {
+    pointer-events: auto;
 }
 
 .browse-db-btn:hover {
