@@ -18,9 +18,26 @@
         .db-page {
             min-height: 100vh;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(201,148,24,0.12), transparent 48%),
+                radial-gradient(ellipse at 50% 0%, rgba(201,148,24,0.14), transparent 52%),
                 #090909;
             color: #f5f5f5;
+            position: relative;
+            overflow-x: clip;
+        }
+
+        /* ANIMATED STARFIELD BACKGROUND */
+        .db-starfield {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .db-page > *:not(.db-starfield):not(.db-popup-backdrop) {
+            position: relative;
+            z-index: 1;
         }
 
         /* HEADER */
@@ -30,7 +47,7 @@
             top: 0;
             z-index: 1000;
             width: 100%;
-            background: rgba(8,8,8,0.94);
+            background: rgba(8,8,8,0.92);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(224,174,42,0.28);
         }
@@ -150,7 +167,7 @@
             padding: 5px 6px 5px 18px;
             border: 1px solid rgba(255,255,255,0.13);
             border-radius: 13px;
-            background: linear-gradient(110deg,#1c1c1c,#111);
+            background: linear-gradient(110deg,rgba(28,28,28,0.95),rgba(17,17,17,0.95));
             box-shadow: 0 8px 30px rgba(0,0,0,0.35);
             transition: border-color 0.3s, box-shadow 0.3s;
         }
@@ -250,7 +267,7 @@
             overflow: hidden;
             border: 1px solid rgba(255,255,255,0.09);
             border-radius: 12px;
-            background: linear-gradient(135deg,#191919,#111);
+            background: linear-gradient(135deg,rgba(25,25,25,0.95),rgba(17,17,17,0.95));
             box-shadow: 0 5px 18px rgba(0,0,0,0.22);
             cursor: pointer;
             transition:
@@ -273,7 +290,7 @@
         .db-card:hover {
             transform: translateY(-4px);
             border-color: rgba(239,188,47,0.55);
-            background: linear-gradient(135deg,#202020,#141414);
+            background: linear-gradient(135deg,rgba(32,32,32,0.97),rgba(20,20,20,0.97));
             box-shadow: 0 12px 30px rgba(0,0,0,0.35);
         }
 
@@ -347,7 +364,7 @@
             padding: 0 13px;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 9px;
-            background: #141414;
+            background: rgba(20, 20, 20, 0.92);
             color: #e4e4e4;
             font-family: inherit;
             font-size: 13px;
@@ -398,9 +415,7 @@
             }
         }
 
-        /* =========================================
-           4 TRUST BADGES UNDER PAGINATION
-        ========================================= */
+        /* 4 TRUST BADGES UNDER PAGINATION */
 
         .db-trust-grid {
             display: grid;
@@ -416,7 +431,7 @@
             padding: 10px 18px;
             border: 1px solid rgba(232, 169, 0, 0.32);
             border-radius: 12px;
-            background: linear-gradient(135deg, #141310 0%, #0e0e0e 100%);
+            background: linear-gradient(135deg, rgba(20, 19, 16, 0.95) 0%, rgba(14, 14, 14, 0.95) 100%);
         }
 
         .db-trust-icon {
@@ -491,16 +506,7 @@
             margin-bottom: 7px;
         }
 
-        .db-count {
-            text-align: center;
-            margin-top: 22px;
-            color: #858585;
-            font-size: 12px;
-        }
-
-        /* =========================================
-           INDUSTRY POPUP MODAL (ALL 42 INDUSTRIES)
-        ========================================= */
+        /* INDUSTRY POPUP MODAL */
 
         .db-popup-backdrop {
             display: none;
@@ -556,8 +562,6 @@
             color: #111111;
         }
 
-        /* OPTION 1: SOLID YELLOW CIRCLE ARROWS (MIDDLE LEFT & RIGHT) */
-
         .db-popup-nav-arrow {
             position: absolute;
             top: 50%;
@@ -583,22 +587,12 @@
             display: block;
         }
 
-        .db-popup-nav-prev {
-            left: 14px;
-        }
-
-        .db-popup-nav-next {
-            right: 14px;
-        }
+        .db-popup-nav-prev { left: 14px; }
+        .db-popup-nav-next { right: 14px; }
 
         .db-popup-nav-arrow:hover {
             background: #ffdf69;
             transform: translateY(-50%) scale(1.08);
-            box-shadow: 0 8px 26px rgba(232, 169, 0, 0.45), 0 0 0 1px #ffe17a;
-        }
-
-        .db-popup-nav-arrow:active {
-            transform: translateY(-50%) scale(0.96);
         }
 
         .db-popup-hero {
@@ -628,12 +622,9 @@
             font-family: inherit;
             font-size: 13px;
             cursor: pointer;
-            transition: color 0.25s ease;
         }
 
-        .db-popup-back:hover {
-            color: #f6c43b;
-        }
+        .db-popup-back:hover { color: #f6c43b; }
 
         .db-popup-title {
             margin: 0 0 10px;
@@ -703,12 +694,6 @@
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .db-popup-btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(232, 169, 0, 0.35);
         }
 
         .db-popup-btn-secondary {
@@ -724,12 +709,6 @@
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
-            transition: background 0.25s ease, transform 0.25s ease;
-        }
-
-        .db-popup-btn-secondary:hover {
-            background: rgba(232, 169, 0, 0.14);
-            transform: translateY(-2px);
         }
 
         .db-popup-right {
@@ -747,7 +726,6 @@
             background: linear-gradient(180deg, #ffe17a, #d89b00);
             transform: skewX(-18deg);
             z-index: 5;
-            box-shadow: 0 0 24px rgba(232, 169, 0, 0.35);
             pointer-events: none;
         }
 
@@ -757,8 +735,6 @@
             inset: 0 0 0 9px;
             background: #090909;
         }
-
-        /* OPTION 2: STRUCTURED & BOXED METRICS BAR */
 
         .db-popup-stats {
             margin: 14px 20px 20px;
@@ -790,27 +766,19 @@
             justify-content: center;
         }
 
-        .db-popup-stat-icon svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+        .db-popup-stat-icon svg { width: 100%; height: 100%; display: block; }
 
         .db-popup-stat strong {
             display: block;
             font-size: 20px;
             font-weight: 800;
             color: #ffffff;
-            line-height: 1.2;
-            letter-spacing: -0.2px;
         }
 
         .db-popup-stat span {
             display: block;
             font-size: 13.5px;
             color: #a8a8a8;
-            line-height: 1.3;
-            margin-top: 2px;
         }
 
         .db-popup-stat-divider {
@@ -821,187 +789,34 @@
         }
 
         @media (max-width: 820px) {
-            .db-popup-hero {
-                grid-template-columns: 1fr;
-            }
-
-            .db-popup-diagonal {
-                display: none;
-            }
-
-            .db-popup-right {
-                min-height: 210px;
-            }
-
-            .db-popup-left {
-                padding: 26px 46px 20px;
-            }
-
-            .db-popup-nav-arrow {
-                width: 36px;
-                height: 36px;
-            }
-
-            .db-popup-nav-arrow svg {
-                width: 18px;
-                height: 18px;
-            }
-
-            .db-popup-nav-prev {
-                left: 8px;
-            }
-
-            .db-popup-nav-next {
-                right: 8px;
-            }
-
-            .db-popup-stats {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 18px 20px;
-                gap: 16px;
-            }
-
-            .db-popup-stat {
-                justify-content: flex-start;
-            }
-
-            .db-popup-stat-divider {
-                display: none;
-            }
+            .db-popup-hero { grid-template-columns: 1fr; }
+            .db-popup-diagonal { display: none; }
+            .db-popup-right { min-height: 210px; }
+            .db-popup-left { padding: 26px 46px 20px; }
+            .db-popup-stats { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
+            .db-popup-stat { justify-content: flex-start; }
+            .db-popup-stat-divider { display: none; }
         }
-
-        /* RESPONSIVE TABLETS */
 
         @media (max-width: 950px) {
-            .db-header-inner {
-                width: 95%;
-                gap: 15px;
-            }
-
-            .db-nav {
-                gap: 17px;
-            }
-
-            .db-grid {
-                grid-template-columns: repeat(2,minmax(0,1fr));
-            }
+            .db-header-inner { width: 95%; gap: 15px; }
+            .db-nav { gap: 17px; }
+            .db-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
         }
 
-        /* RESPONSIVE MOBILE */
-
         @media (max-width: 600px) {
-            .db-header-inner {
-                min-height: auto;
-                padding: 9px 0 12px;
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .db-brand img {
-                height: 52px;
-            }
-
-            .db-nav {
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 10px 17px;
-            }
-
-            .db-nav a {
-                font-size: 12px;
-            }
-
-            .db-nav .db-quote-link {
-                padding: 8px 14px;
-            }
-
-            .db-main {
-                width: 92%;
-                padding: 43px 0 60px;
-            }
-
-            .db-heading {
-                margin-bottom: 25px;
-            }
-
-            .db-heading h1 {
-                font-size: 32px;
-            }
-
-            .db-heading p {
-                font-size: 14px;
-            }
-
-            .db-eyebrow {
-                font-size: 11px;
-                letter-spacing: 2.5px;
-            }
-
-            .db-search-wrap {
-                margin: 25px auto 35px;
-            }
-
-            .db-search-box {
-                padding-left: 11px;
-                min-height: 49px;
-            }
-
-            .db-search-box input {
-                font-size: 12px;
-                padding: 0 8px;
-            }
-
-            .db-search-box button {
-                min-width: 76px;
-                height: 39px;
-                padding: 0 12px;
-                font-size: 12px;
-            }
-
-            .db-available-heading {
-                gap: 10px;
-            }
-
-            .db-available-heading h2 {
-                font-size: 17px;
-            }
-
-            .db-grid {
-                grid-template-columns: 1fr;
-                gap: 11px;
-            }
-
-            .db-card {
-                min-height: 112px;
-                padding: 16px;
-                gap: 16px;
-            }
-
-            .db-card-icon {
-                width: 48px;
-                height: 48px;
-            }
-
-            .db-card-content h3 {
-                font-size: 14px;
-            }
-
-            .db-card-content p {
-                font-size: 12px;
-            }
+            .db-header-inner { min-height: auto; padding: 9px 0 12px; flex-direction: column; gap: 8px; }
+            .db-brand img { height: 52px; }
+            .db-nav { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px 17px; }
+            .db-nav a { font-size: 12px; }
+            .db-nav .db-quote-link { padding: 8px 14px; }
+            .db-main { width: 92%; padding: 43px 0 60px; }
+            .db-grid { grid-template-columns: 1fr; gap: 11px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .db-card,
-            .db-card::before,
-            .db-card-link,
-            .db-popup-close,
-            .db-popup-nav-arrow,
-            .db-popup-back,
-            .db-popup-btn-primary,
-            .db-popup-btn-secondary {
+            .db-starfield { display: none; }
+            .db-card, .db-card::before, .db-card-link, .db-popup-close, .db-popup-nav-arrow {
                 transition: none;
             }
         }
@@ -1009,12 +824,11 @@
 </head>
 
 <body class="db-page">
+    <canvas class="db-starfield" id="dbStarfield" aria-hidden="true"></canvas>
 
     <!-- HEADER -->
-
     <header class="db-header">
         <div class="db-header-inner">
-
             <a href="index.html" class="db-brand">
                 <img src="logo.png" alt="CyraShift">
             </a>
@@ -1024,95 +838,46 @@
                 <a href="database.html" class="db-active">Our Databases</a>
                 <a href="index.html#about">About</a>
                 <a href="index.html#contact">Contact</a>
-
-                <a href="index.html#contact" class="db-quote-link">
-                    Request a Quote
-                </a>
+                <a href="index.html#contact" class="db-quote-link">Request a Quote</a>
             </nav>
-
         </div>
     </header>
 
-
     <!-- DATABASE MAIN SECTION -->
-
     <main class="db-main">
-
-        <!-- HEADING -->
-
         <section class="db-heading">
-
             <div class="db-eyebrow">The CyraShift Data Engine</div>
-
-            <h1>
-                Explore Our <span>B2B Databases</span>
-            </h1>
-
-            <p>
-                Access 100M+ verified business contacts to reach your next customers. Browse industry-specific databases built around your target audience.
-            </p>
-
+            <h1>Explore Our <span>B2B Databases</span></h1>
+            <p>Access 100M+ verified business contacts to reach your next customers. Browse industry-specific databases built around your target audience.</p>
         </section>
 
-
-        <!-- SEARCH -->
-
         <div class="db-search-wrap">
-
             <div class="db-search-box">
-
-                <svg class="db-search-icon"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2.3"
-                     stroke-linecap="round">
+                <svg class="db-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
                     <circle cx="10.8" cy="10.8" r="7"></circle>
                     <path d="m16 16 5 5"></path>
                 </svg>
-
-                <input
-                    type="search"
-                    id="databaseSearch"
-                    placeholder="Search industries or databases..."
-                    aria-label="Search databases"
-                    autocomplete="off"
-                >
-
-                <button type="button" id="databaseSearchButton">
-                    Search
-                </button>
-
+                <input type="search" id="databaseSearch" placeholder="Search industries or databases..." aria-label="Search databases" autocomplete="off">
+                <button type="button" id="databaseSearchButton">Search</button>
             </div>
-
         </div>
 
-
-        <!-- AVAILABLE DATABASES -->
-
         <section class="db-available-section">
-
             <div class="db-available-heading">
                 <span></span>
                 <h2>Available Databases</h2>
                 <span></span>
             </div>
 
-            <!-- Cards are rendered automatically from DATABASES in <script> -->
             <div class="db-grid" id="databaseGrid"></div>
-
-            <!-- NO RESULTS MESSAGE -->
 
             <div class="db-no-results" id="noResults">
                 <strong>No databases found</strong>
                 Try another industry or search term.
             </div>
 
-            <!-- PAGINATION -->
-
             <nav class="db-pagination" id="databasePagination" aria-label="Database pages"></nav>
 
-            <!-- 4 TRUST BADGES UNDER PAGINATION -->
             <div class="db-trust-grid">
                 <div class="db-trust-card">
                     <span class="db-trust-icon" aria-hidden="true">
@@ -1153,12 +918,9 @@
                 <div class="db-trust-card">
                     <span class="db-trust-icon" aria-hidden="true">
                         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M7 12.5l3 3 5-5"/>
-                            <path d="M20 13h13"/>
-                            <path d="M7 21.5l3 3 5-5"/>
-                            <path d="M20 22h13"/>
-                            <path d="M8.5 29.5l5 5M13.5 29.5l-5 5"/>
-                            <path d="M20 32h13"/>
+                            <path d="M7 12.5l3 3 5-5"/><path d="M20 13h13"/>
+                            <path d="M7 21.5l3 3 5-5"/><path d="M20 22h13"/>
+                            <path d="M8.5 29.5l5 5M13.5 29.5l-5 5"/><path d="M20 32h13"/>
                         </svg>
                     </span>
                     <div class="db-trust-text">
@@ -1167,26 +929,21 @@
                     </div>
                 </div>
             </div>
-
         </section>
-
     </main>
 
-
     <!-- INDUSTRY POPUP MODAL -->
-
     <div class="db-popup-backdrop" id="industryPopup" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dbPopupTitle">
         <div class="db-popup-dialog">
             <button type="button" class="db-popup-close" id="dbPopupClose" aria-label="Close popup">&times;</button>
 
-            <!-- OPTION 1: SOLID YELLOW CIRCLE LEFT & RIGHT ARROWS -->
-            <button type="button" class="db-popup-nav-arrow db-popup-nav-prev" id="dbPopupPrev" aria-label="Previous industry" title="Previous industry (Left Arrow)">
+            <button type="button" class="db-popup-nav-arrow db-popup-nav-prev" id="dbPopupPrev" aria-label="Previous industry">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
 
-            <button type="button" class="db-popup-nav-arrow db-popup-nav-next" id="dbPopupNext" aria-label="Next industry" title="Next industry (Right Arrow)">
+            <button type="button" class="db-popup-nav-arrow db-popup-nav-next" id="dbPopupNext" aria-label="Next industry">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
@@ -1195,23 +952,18 @@
             <div class="db-popup-hero">
                 <div class="db-popup-left">
                     <button type="button" class="db-popup-back" id="dbPopupBack">← Back to Databases</button>
-
                     <h2 class="db-popup-title" id="dbPopupTitle">Real Estate<br>Database</h2>
                     <p class="db-popup-subtitle" id="dbPopupSubtitle">Reach real estate professionals across the U.S.</p>
-
                     <ul class="db-popup-bullets" id="dbPopupBullets"></ul>
-
                     <div class="db-popup-actions">
                         <a href="index.html#contact" class="db-popup-btn-primary">Request a Quote →</a>
                         <a href="./samples/real-estate-sample.xlsx" id="dbPopupSample" download class="db-popup-btn-secondary">Download Sample (Excel) ⤓</a>
                     </div>
                 </div>
-
                 <div class="db-popup-right" id="dbPopupImage" style="background-image: url('./databaseimages/real-estate.jpg');"></div>
                 <div class="db-popup-diagonal" aria-hidden="true"></div>
             </div>
 
-            <!-- OPTION 2: STRUCTURED & BOXED METRICS -->
             <div class="db-popup-stats">
                 <div class="db-popup-stat">
                     <span class="db-popup-stat-icon" aria-hidden="true">
@@ -1222,10 +974,7 @@
                             <path d="M8 34.5V40c0 3 7.2 5.5 16 5.5s16-2.5 16-5.5v-5.5c-3.5 2.5-9.5 3.8-16 3.8s-12.5-1.3-16-3.8z"/>
                         </svg>
                     </span>
-                    <div>
-                        <strong id="dbPopupContacts">200,000+</strong>
-                        <span>Verified Contacts</span>
-                    </div>
+                    <div><strong id="dbPopupContacts">200,000+</strong><span>Verified Contacts</span></div>
                 </div>
                 <div class="db-popup-stat-divider"></div>
                 <div class="db-popup-stat">
@@ -1234,70 +983,37 @@
                             <path d="M24 4C15.2 4 8 11.2 8 20c0 11.4 14.3 23.1 15 23.6.6.5 1.4.5 2 0 .7-.5 15-12.2 15-23.6 0-8.8-7.2-16-16-16zm0 21.5c-3 0-5.5-2.5-5.5-5.5s2.5-5.5 5.5-5.5 5.5 2.5 5.5 5.5-2.5 5.5-5.5 5.5z"/>
                         </svg>
                     </span>
-                    <div>
-                        <strong id="dbPopupCoverage">USA</strong>
-                        <span>Nationwide Coverage</span>
-                    </div>
+                    <div><strong id="dbPopupCoverage">USA</strong><span>Nationwide Coverage</span></div>
                 </div>
                 <div class="db-popup-stat-divider"></div>
                 <div class="db-popup-stat">
                     <span class="db-popup-stat-icon" aria-hidden="true">
                         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="7" y="10" width="34" height="31" rx="5"/>
-                            <path d="M7 19h34"/>
-                            <path d="M16 6v7M32 6v7"/>
+                            <rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34"/><path d="M16 6v7M32 6v7"/>
                         </svg>
                     </span>
-                    <div>
-                        <strong id="dbPopupUpdated">Updated Monthly</strong>
-                        <span>Fresh Verified Data</span>
-                    </div>
+                    <div><strong id="dbPopupUpdated">Updated Monthly</strong><span>Fresh Verified Data</span></div>
                 </div>
             </div>
         </div>
     </div>
 
     <section class="final-cta">
-    <div class="final-cta-container">
-
-        <h2>Ready to Build Your <span>Next Prospect List?</span></h2>
-
-        <p>
-            Tell us your target industry, location, or job titles, and we'll deliver a professionally organized B2B database tailored to your business goals.
-        </p>
-
-        <div class="final-cta-buttons">
-
-            <!-- Request a Custom Quote - Opens Gmail -->
-            <a class="quote-btn"
-               href="https://mail.google.com/mail/?view=cm&fs=1&to=cyrashift@gmail.com&su=Request%20for%20Custom%20Quote&body=Hello%20CyraShift,%0A%0AI%20am%20interested%20in%20purchasing%20a%20custom%20B2B%20database.%0A%0AIndustry:%0ATarget%20Location:%0AJob%20Titles:%0AAdditional%20Requirements:%0A%0AThank%20you."
-               target="_blank"
-               rel="noopener noreferrer">
-                Request a Custom Quote
-            </a>
-
-            <!-- Download Sample Database -->
-            <a class="sample-btn"
-               href="sample-business-database.xlsx"
-               download>
-                Download Sample Database
-            </a>
-
+        <div class="final-cta-container">
+            <h2>Ready to Build Your <span>Next Prospect List?</span></h2>
+            <p>Tell us your target industry, location, or job titles, and we'll deliver a professionally organized B2B database tailored to your business goals.</p>
+            <div class="final-cta-buttons">
+                <a class="quote-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=cyrashift@gmail.com&su=Request%20for%20Custom%20Quote&body=Hello%20CyraShift,%0A%0AI%20am%20interested%20in%20purchasing%20a%20custom%20B2B%20database.%0A%0AIndustry:%0ATarget%20Location:%0AJob%20Titles:%0AAdditional%20Requirements:%0A%0AThank%20you." target="_blank" rel="noopener noreferrer">Request a Custom Quote</a>
+                <a class="sample-btn" href="sample-business-database.xlsx" download>Download Sample Database</a>
+            </div>
         </div>
-
-    </div>
-</section>
-
-
-    <!-- FOOTER -->
+    </section>
 
     <div class="section-divider"></div>
 
     <footer class="footer">
         <div class="footer-container">
-            <div class="footer-brand">
-                <img alt="CyraShift Logo" class="footer-logo" src="logo.png"/>
-            </div>
+            <div class="footer-brand"><img alt="CyraShift Logo" class="footer-logo" src="logo.png"/></div>
             <div class="footer-center">
                 <div class="footer-links">
                     <a href="index.html">Home</a>
@@ -1319,15 +1035,112 @@
             <a href="cyrashift-faq.pdf" rel="noopener noreferrer" target="_blank">FAQ</a>
             <a href="index.html#services">Services</a>
         </div>
-        <!-- AUTOMATED DYNAMIC COPYRIGHT YEAR -->
         <div class="footer-bottom">© <span id="current-year"></span> CyraShift. All rights reserved.</div>
     </footer>
 
-
-    <!-- DATABASES DATA, POPUP LOGIC & SEARCH -->
-
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            // 0. ANIMATED STARFIELD (LEFT <-> RIGHT + SHOOTING STARS)
+            (function initStarfield() {
+                const canvas = document.getElementById("dbStarfield");
+                if (!canvas) return;
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+                const ctx = canvas.getContext("2d");
+                let width = 0;
+                let height = 0;
+                let stars = [];
+                let shootingStars = [];
+                let lastShot = 0;
+
+                function resize() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    const count = Math.min(160, Math.floor((width * height) / 12000));
+                    stars = Array.from({ length: count }, (_, i) => {
+                        const dir = i % 2 === 0 ? 1 : -1;
+                        const speed = (0.14 + Math.random() * 0.36) * dir;
+                        return {
+                            x: Math.random() * width,
+                            y: Math.random() * height,
+                            r: 0.7 + Math.random() * 1.7,
+                            speed,
+                            alpha: 0.3 + Math.random() * 0.65,
+                            phase: Math.random() * Math.PI * 2,
+                            gold: Math.random() < 0.28
+                        };
+                    });
+                }
+
+                function spawnShootingStar(now) {
+                    const fromLeft = Math.random() < 0.5;
+                    shootingStars.push({
+                        x: fromLeft ? -30 : width + 30,
+                        y: Math.random() * height * 0.55,
+                        vx: (fromLeft ? 1 : -1) * (7.5 + Math.random() * 4.5),
+                        vy: 2.2 + Math.random() * 2.2,
+                        life: 0,
+                        maxLife: 45 + Math.random() * 20
+                    });
+                    lastShot = now;
+                }
+
+                function frame(now) {
+                    ctx.clearRect(0, 0, width, height);
+
+                    for (const s of stars) {
+                        s.x += s.speed;
+                        if (s.x > width + 8) s.x = -8;
+                        if (s.x < -8) s.x = width + 8;
+
+                        const twinkle = 0.65 + 0.35 * Math.sin(now * 0.0022 + s.phase);
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fillStyle = s.gold
+                            ? `rgba(246, 196, 59, ${s.alpha * twinkle})`
+                            : `rgba(255, 255, 255, ${s.alpha * twinkle * 0.78})`;
+                        ctx.fill();
+                    }
+
+                    if (now - lastShot > 3200 + Math.random() * 3400 && shootingStars.length < 2) {
+                        spawnShootingStar(now);
+                    }
+
+                    shootingStars = shootingStars.filter((st) => {
+                        st.x += st.vx;
+                        st.y += st.vy;
+                        st.life += 1;
+
+                        const alpha = Math.sin((st.life / st.maxLife) * Math.PI);
+                        const tailX = st.x - st.vx * 9;
+                        const tailY = st.y - st.vy * 9;
+
+                        const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+                        grad.addColorStop(0, `rgba(255, 225, 122, ${alpha})`);
+                        grad.addColorStop(1, "rgba(255, 225, 122, 0)");
+
+                        ctx.beginPath();
+                        ctx.moveTo(st.x, st.y);
+                        ctx.lineTo(tailX, tailY);
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = 2.2;
+                        ctx.stroke();
+
+                        return st.life < st.maxLife;
+                    });
+
+                    requestAnimationFrame(frame);
+                }
+
+                resize();
+                window.addEventListener("resize", resize);
+                requestAnimationFrame(frame);
+            })();
 
             // 1. REUSABLE SVG ICONS
             const ICONS = {
@@ -1356,815 +1169,56 @@
             const FALLBACK_SAMPLE = "./samples/sample-business-database.xlsx";
             const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80";
 
-            // 2. MASTER LIST OF 42 B2B INDUSTRIES (All wired to ./samples/ and ./databaseimages/)
             const DATABASES = [
-                {
-                    name: "Agriculture Crops",
-                    slug: "agriculture-crops",
-                    keywords: "agriculture crops farming crop production agribusiness growers",
-                    icon: "tree",
-                    titleHtml: "Agriculture Crops Email List",
-                    subtitle: "Reach crop producers and agribusiness operations across the U.S.",
-                    bullets: [
-                        "Crop Farms & Grain Growers",
-                        "Produce & Specialty Crop Producers",
-                        "Agribusiness & Farm Operators",
-                        "Agricultural Supply Decision-Makers"
-                    ],
-                    image: "./databaseimages/agriculture-crops.jpg",
-                    sample: "./samples/agriculture-crops-sample.xlsx",
-                    contacts: "120,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Agriculture Livestock",
-                    slug: "agriculture-livestock",
-                    keywords: "agriculture livestock cattle ranching dairy poultry farms",
-                    icon: "tree",
-                    titleHtml: "Agriculture Livestock Email List",
-                    subtitle: "Connect with livestock, dairy, and ranching businesses across the U.S.",
-                    bullets: [
-                        "Cattle Ranches & Feedlots",
-                        "Dairy & Poultry Operations",
-                        "Livestock Breeders & Producers",
-                        "Ranch & Farm Managers"
-                    ],
-                    image: "./databaseimages/agriculture-livestock.jpg",
-                    sample: "./samples/agriculture-livestock-sample.xlsx",
-                    contacts: "95,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Oil & Gas Extraction",
-                    slug: "oil-and-gas-extraction",
-                    keywords: "oil gas extraction drilling petroleum energy exploration",
-                    icon: "factory",
-                    titleHtml: "Oil &amp; Gas Extraction Database",
-                    subtitle: "Reach exploration, drilling, and energy operators across the U.S.",
-                    bullets: [
-                        "Crude Petroleum & Natural Gas Producers",
-                        "Drilling & Field Operations Firms",
-                        "Energy & Exploration Companies",
-                        "Operations & Procurement Leaders"
-                    ],
-                    image: "./databaseimages/oil-and-gas-extraction.jpg",
-                    sample: "./samples/oil-and-gas-extraction-sample.xlsx",
-                    contacts: "65,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Construction - General Contractors",
-                    slug: "construction-general-contractors",
-                    keywords: "construction general contractors builders commercial residential projects",
-                    icon: "helmet",
-                    titleHtml: "General Contractors Email List",
-                    subtitle: "Connect with licensed general contractors across the U.S.",
-                    bullets: [
-                        "Commercial General Contractors",
-                        "Residential Custom Builders",
-                        "Design-Build Construction Firms",
-                        "Estimators & Project Owners"
-                    ],
-                    image: "./databaseimages/construction-general-contractors.jpg",
-                    sample: "./samples/construction-general-contractors-sample.xlsx",
-                    contacts: "240,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Construction - Special Trade Contractors",
-                    slug: "construction-special-trade-contractors",
-                    keywords: "construction special trade contractors subcontractors masonry concrete trades",
-                    icon: "helmet",
-                    titleHtml: "Special Trade Contractors Database",
-                    subtitle: "Reach specialty trade subcontractors across the U.S.",
-                    bullets: [
-                        "Masonry, Concrete & Structural Trades",
-                        "Drywall, Painting & Framing Contractors",
-                        "Specialty Excavation & Site Trades",
-                        "Trade Business Owners & Foremen"
-                    ],
-                    image: "./databaseimages/construction-special-trade-contractors.jpg",
-                    sample: "./samples/construction-special-trade-contractors-sample.xlsx",
-                    contacts: "310,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Building Materials and Hardware",
-                    slug: "building-materials-and-hardware",
-                    keywords: "building materials hardware lumber supplies supply stores contractors",
-                    icon: "store",
-                    titleHtml: "Building Materials &amp; Hardware Database",
-                    subtitle: "Reach building supply dealers and hardware retailers across the U.S.",
-                    bullets: [
-                        "Lumber & Building Material Yards",
-                        "Hardware Stores & Supply Centers",
-                        "Construction Material Distributors",
-                        "Store & Purchasing Managers"
-                    ],
-                    image: "./databaseimages/building-materials-and-hardware.jpg",
-                    sample: "./samples/building-materials-and-hardware-sample.xlsx",
-                    contacts: "85,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Used and New Car Dealers",
-                    slug: "used-and-new-car-dealers",
-                    keywords: "used new car dealers auto dealerships vehicle sales automotive",
-                    icon: "truck",
-                    titleHtml: "Car Dealerships Database",
-                    subtitle: "Connect with new and used auto dealerships across the U.S.",
-                    bullets: [
-                        "Franchise New Car Dealerships",
-                        "Independent Used Auto Dealers",
-                        "Fleet & Commercial Vehicle Dealers",
-                        "General Managers & Dealer Principals"
-                    ],
-                    image: "./databaseimages/used-and-new-car-dealers.jpg",
-                    sample: "./samples/used-and-new-car-dealers-sample.xlsx",
-                    contacts: "110,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Hotels and Restaurants",
-                    slug: "hotels-and-restaurants",
-                    keywords: "hotels restaurants hospitality lodging dining catering food service",
-                    icon: "store",
-                    titleHtml: "Hotels &amp; Restaurants Email List",
-                    subtitle: "Reach hospitality and foodservice establishments across the U.S.",
-                    bullets: [
-                        "Independent & Chain Restaurants",
-                        "Hotels, Motels & Lodging Groups",
-                        "Cafes, Bars & Catering Services",
-                        "Owners, GMs & F&B Buyers"
-                    ],
-                    image: "./databaseimages/hotels-and-restaurants.jpg",
-                    sample: "./samples/hotels-and-restaurants-sample.xlsx",
-                    contacts: "450,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Apparel & Accessory Stores",
-                    slug: "apparel-and-accessory-stores",
-                    keywords: "apparel accessory stores clothing fashion retail boutiques",
-                    icon: "store",
-                    titleHtml: "Apparel &amp; Accessory Stores Database",
-                    subtitle: "Reach clothing and accessory retailers across the U.S.",
-                    bullets: [
-                        "Apparel Boutiques & Clothing Stores",
-                        "Footwear & Accessory Retailers",
-                        "Specialty Fashion Chains",
-                        "Retail Owners & Merchandising Buyers"
-                    ],
-                    image: "./databaseimages/apparel-and-accessory-stores.jpg",
-                    sample: "./samples/apparel-and-accessory-stores-sample.xlsx",
-                    contacts: "145,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Real Estate",
-                    slug: "real-estate",
-                    keywords: "real estate realtors agents brokers residential property sales",
-                    icon: "building",
-                    titleHtml: "Real Estate Email List",
-                    subtitle: "Reach real estate professionals across the U.S.",
-                    bullets: [
-                        "Real Estate Agents & Brokers",
-                        "Realtors & Listing Specialists",
-                        "Real Estate Brokerages & Firms",
-                        "Buyer & Seller Representatives"
-                    ],
-                    image: "./databaseimages/real-estate.jpg",
-                    sample: "./samples/real-estate-sample.xlsx",
-                    contacts: "200,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Commercial Real Estate",
-                    slug: "commercial-real-estate",
-                    keywords: "commercial real estate cre office retail industrial property brokers",
-                    icon: "building",
-                    titleHtml: "Commercial Real Estate Database",
-                    subtitle: "Connect with commercial real estate professionals across the U.S.",
-                    bullets: [
-                        "CRE Brokers & Leasing Agents",
-                        "Commercial Investment & Advisory Firms",
-                        "Retail, Office & Industrial Specialists",
-                        "Managing Partners & Deal Teams"
-                    ],
-                    image: "./databaseimages/commercial-real-estate.jpg",
-                    sample: "./samples/commercial-real-estate-sample.xlsx",
-                    contacts: "90,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Mortgage Companies",
-                    slug: "mortgage-companies",
-                    keywords: "mortgage companies lenders loan officers home loans financing",
-                    icon: "bank",
-                    titleHtml: "Mortgage Companies Database",
-                    subtitle: "Reach mortgage lenders and loan origination firms across the U.S.",
-                    bullets: [
-                        "Mortgage Bankers & Direct Lenders",
-                        "Mortgage Brokerage Firms",
-                        "Loan Officers & Branch Managers",
-                        "Refinance & Purchase Lending Teams"
-                    ],
-                    image: "./databaseimages/mortgage-companies.jpg",
-                    sample: "./samples/mortgage-companies-sample.xlsx",
-                    contacts: "105,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Insurance Agents and Brokers",
-                    slug: "insurance-agents-and-brokers",
-                    keywords: "insurance agents brokers commercial personal coverage policies",
-                    icon: "shield",
-                    titleHtml: "Insurance Agents &amp; Brokers Database",
-                    subtitle: "Connect with independent agencies and brokers across the U.S.",
-                    bullets: [
-                        "Commercial & P&C Insurance Brokers",
-                        "Independent Insurance Agencies",
-                        "Life, Health & Benefits Advisors",
-                        "Agency Principals & Producers"
-                    ],
-                    image: "./databaseimages/insurance-agents-and-brokers.jpg",
-                    sample: "./samples/insurance-agents-and-brokers-sample.xlsx",
-                    contacts: "180,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Home Inspection",
-                    slug: "home-inspection",
-                    keywords: "home inspection inspectors residential property inspection",
-                    icon: "home",
-                    titleHtml: "Home Inspectors Email List",
-                    subtitle: "Reach licensed home inspectors businesses across the U.S.",
-                    bullets: [
-                        "Residential Home Inspectors",
-                        "Multi-Inspector Inspection Firms",
-                        "Pre-Purchase & Radon Specialists",
-                        "Inspection Business Owners"
-                    ],
-                    image: "./databaseimages/home-inspection.jpg",
-                    sample: "./samples/home-inspection-sample.xlsx",
-                    contacts: "45,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "HVAC Contractors",
-                    slug: "hvac-contractors",
-                    keywords: "hvac contractors heating ventilation air conditioning cooling",
-                    icon: "hvac",
-                    titleHtml: "HVAC Contractors Email List",
-                    subtitle: "Connect with heating and air conditioning contractors across the U.S.",
-                    bullets: [
-                        "Residential HVAC Service Contractors",
-                        "Commercial Heating & Cooling Firms",
-                        "HVAC Installation & Maintenance Pros",
-                        "Service Managers & Owners"
-                    ],
-                    image: "./databaseimages/hvac-contractors.jpg",
-                    sample: "./samples/hvac-contractors-sample.xlsx",
-                    contacts: "135,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Janitorial Services",
-                    slug: "janitorial-services",
-                    keywords: "janitorial services commercial cleaning sanitation office cleaning",
-                    icon: "sparkle",
-                    titleHtml: "Janitorial Services Email List",
-                    subtitle: "Reach commercial cleaning and janitorial providers across the U.S.",
-                    bullets: [
-                        "Commercial Janitorial & Office Cleaning",
-                        "Facility Sanitation & Deep Cleaning",
-                        "Post-Construction Cleaning Firms",
-                        "Operations Directors & Owners"
-                    ],
-                    image: "./databaseimages/janitorial-services.jpg",
-                    sample: "./samples/janitorial-services-sample.xlsx",
-                    contacts: "160,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Barber Shops",
-                    slug: "barber-shops",
-                    keywords: "barber shops barbers grooming hair care local shops",
-                    icon: "sparkle",
-                    titleHtml: "Barber Shops Email List",
-                    subtitle: "Reach local barber shops and grooming studios across the U.S.",
-                    bullets: [
-                        "Traditional & Modern Barber Shops",
-                        "Men's Grooming Lounges",
-                        "Multi-Chair Barbershop Studios",
-                        "Shop Owners & Master Barbers"
-                    ],
-                    image: "./databaseimages/barber-shops.jpg",
-                    sample: "./samples/barber-shops-sample.xlsx",
-                    contacts: "75,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Photography",
-                    slug: "photography",
-                    keywords: "photography photographers studios commercial event real estate photos",
-                    icon: "sparkle",
-                    titleHtml: "Photographers Email list",
-                    subtitle: "Connect with photographers and photo studios across the U.S.",
-                    bullets: [
-                        "Commercial & Product Photographers",
-                        "Real Estate & Architectural Shooters",
-                        "Event, Portrait & Wedding Studios",
-                        "Studio Owners & Creative Leads"
-                    ],
-                    image: "./databaseimages/photography.jpg",
-                    sample: "./samples/photography-sample.xlsx",
-                    contacts: "95,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Plumbing",
-                    slug: "plumbing",
-                    keywords: "plumbing plumbers pipefitting drains water heaters contractors",
-                    icon: "bolt",
-                    titleHtml: "Plumbing Contractors Email List",
-                    subtitle: "Reach licensed plumbing contractors across the U.S.",
-                    bullets: [
-                        "Residential Plumbing & Drain Pros",
-                        "Commercial & Mechanical Plumbers",
-                        "Water Heater & Pipe Repair Firms",
-                        "Master Plumbers & Business Owners"
-                    ],
-                    image: "./databaseimages/plumbing.jpg",
-                    sample: "./samples/plumbing-sample.xlsx",
-                    contacts: "130,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Roofing",
-                    slug: "roofing",
-                    keywords: "roofing roofers roof repair replacement commercial residential",
-                    icon: "roof",
-                    titleHtml: "Roofing Contractors Email List",
-                    subtitle: "Connect with residential and commercial roofers across the U.S.",
-                    bullets: [
-                        "Residential Roof Repair & Replacement",
-                        "Commercial Roofing Contractors",
-                        "Storm Damage & Restoration Roofers",
-                        "Roofing Owners & Estimators"
-                    ],
-                    image: "./databaseimages/roofing.jpg",
-                    sample: "./samples/roofing-sample.xlsx",
-                    contacts: "115,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Golf Course",
-                    slug: "golf-course",
-                    keywords: "golf course country clubs golf facilities turf maintenance",
-                    icon: "tree",
-                    titleHtml: "Golf Course Email List",
-                    subtitle: "Reach golf courses, country clubs, and turf managers across the U.S.",
-                    bullets: [
-                        "Public & Municipal Golf Courses",
-                        "Private Country Clubs & Resorts",
-                        "Golf Superintendents & Turf Teams",
-                        "Club Managers & Pro Shop Buyers"
-                    ],
-                    image: "./databaseimages/golf-course.jpg",
-                    sample: "./samples/golf-course-sample.xlsx",
-                    contacts: "25,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Education Services",
-                    slug: "education-services",
-                    keywords: "education services schools tutoring training academies learning",
-                    icon: "briefcase",
-                    titleHtml: "Education Institutions Email List",
-                    subtitle: "Reach schools, training centers, and education providers across the U.S.",
-                    bullets: [
-                        "Private Schools & Learning Academies",
-                        "Tutoring & Test Prep Centers",
-                        "Vocational & Corporate Training Firms",
-                        "Directors, Principals & Administrators"
-                    ],
-                    image: "./databaseimages/education-services.jpg",
-                    sample: "./samples/education-services-sample.xlsx",
-                    contacts: "155,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Sign Boards",
-                    slug: "sign-boards",
-                    keywords: "sign boards signage signs banners outdoor advertising fabrication",
-                    icon: "blueprint",
-                    titleHtml: "Signage Companies Database",
-                    subtitle: "Connect with sign makers and signage fabricators across the U.S.",
-                    bullets: [
-                        "Custom Sign & Banner Fabricators",
-                        "Commercial & Storefront Signage Firms",
-                        "Digital & Outdoor Display Makers",
-                        "Sign Shop Owners & Estimators"
-                    ],
-                    image: "./databaseimages/sign-boards.jpg",
-                    sample: "./samples/sign-boards-sample.xlsx",
-                    contacts: "42,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Health Services",
-                    slug: "health-services",
-                    keywords: "health services healthcare clinics medical providers wellness",
-                    icon: "medical",
-                    titleHtml: "Health Services Email List",
-                    subtitle: "Reach medical clinics and healthcare providers across the U.S.",
-                    bullets: [
-                        "Outpatient & Specialty Medical Clinics",
-                        "Urgent Care & Wellness Centers",
-                        "Physicians & Healthcare Practitioners",
-                        "Practice Managers & Clinic Directors"
-                    ],
-                    image: "./databaseimages/health-services.jpg",
-                    sample: "./samples/health-services-sample.xlsx",
-                    contacts: "380,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Legal Services",
-                    slug: "legal-services",
-                    keywords: "legal services law firms attorneys lawyers corporate counsel",
-                    icon: "briefcase",
-                    titleHtml: "Legal Services Email List",
-                    subtitle: "Connect with law firms and legal practices across the U.S.",
-                    bullets: [
-                        "Law Firms & Solo Legal Practices",
-                        "Corporate, Litigation & Family Attorneys",
-                        "Real Estate, Injury & Business Lawyers",
-                        "Managing Partners & Firm Administrators"
-                    ],
-                    image: "./databaseimages/legal-services.jpg",
-                    sample: "./samples/legal-services-sample.xlsx",
-                    contacts: "215,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Architects",
-                    slug: "architects",
-                    keywords: "architects architecture design firms building plans commercial",
-                    icon: "blueprint",
-                    titleHtml: "Architects Email List",
-                    subtitle: "Reach architecture firms and licensed architects across the U.S.",
-                    bullets: [
-                        "Commercial & Residential Architecture Firms",
-                        "Licensed Architects & Project Principals",
-                        "Architectural Design & Planning Studios",
-                        "Studio Partners & Specifiers"
-                    ],
-                    image: "./databaseimages/architects.jpg",
-                    sample: "./samples/architects-sample.xlsx",
-                    contacts: "68,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Interior Designers",
-                    slug: "interior-designers",
-                    keywords: "interior designers interior design decorators residential commercial spaces",
-                    icon: "blueprint",
-                    titleHtml: "Interior Designers Email List",
-                    subtitle: "Connect with interior design studios and decorators across the U.S.",
-                    bullets: [
-                        "Residential Interior Designers",
-                        "Commercial & Hospitality Design Firms",
-                        "Space Planners & Staging Decorators",
-                        "Principal Designers & Studio Buyers"
-                    ],
-                    image: "./databaseimages/interior-designers.jpg",
-                    sample: "./samples/interior-designers-sample.xlsx",
-                    contacts: "82,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Pet Stores",
-                    slug: "pet-stores",
-                    keywords: "pet stores pet supplies grooming animal retail shops",
-                    icon: "store",
-                    titleHtml: "Pet Stores Email List",
-                    subtitle: "Reach pet supply shops and grooming retailers across the U.S.",
-                    bullets: [
-                        "Independent Pet Supply Stores",
-                        "Pet Grooming & Retail Shops",
-                        "Specialty Food & Accessory Retailers",
-                        "Store Owners & Purchasing Buyers"
-                    ],
-                    image: "./databaseimages/pet-stores.jpg",
-                    sample: "./samples/pet-stores-sample.xlsx",
-                    contacts: "48,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Gift Stores",
-                    slug: "gift-stores",
-                    keywords: "gift stores gift shops specialty retail novelty souvenirs",
-                    icon: "store",
-                    titleHtml: "Gift Stores Email List",
-                    subtitle: "Connect with gift shops and specialty retailers across the U.S.",
-                    bullets: [
-                        "Gift Shops & Specialty Boutiques",
-                        "Souvenir, Novelty & Seasonal Stores",
-                        "Home & Curated Gift Retailers",
-                        "Shop Owners & Retail Buyers"
-                    ],
-                    image: "./databaseimages/gift-stores.jpg",
-                    sample: "./samples/gift-stores-sample.xlsx",
-                    contacts: "62,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Lawn Services",
-                    slug: "lawn-services",
-                    keywords: "lawn services landscaping lawn care mowing turf groundskeeping",
-                    icon: "tree",
-                    titleHtml: "Lawn Services Database",
-                    subtitle: "Reach lawn care and landscaping businesses across the U.S.",
-                    bullets: [
-                        "Lawn Maintenance & Mowing Services",
-                        "Landscape Design & Installation Firms",
-                        "Commercial Groundskeeping Providers",
-                        "Owners & Operations Managers"
-                    ],
-                    image: "./databaseimages/lawn-services.jpg",
-                    sample: "./samples/lawn-services-sample.xlsx",
-                    contacts: "175,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Jewelry Stores",
-                    slug: "jewelry-stores",
-                    keywords: "jewelry stores jewelers fine jewelry watches retail",
-                    icon: "sparkle",
-                    titleHtml: "Jewelry Stores Database",
-                    subtitle: "Reach fine jewelers and watch retailers across the U.S.",
-                    bullets: [
-                        "Independent & Fine Jewelry Stores",
-                        "Custom Jewelers & Repair Shops",
-                        "Watch & Luxury Accessory Retailers",
-                        "Store Owners & Buyers"
-                    ],
-                    image: "./databaseimages/jewelry-stores.jpg",
-                    sample: "./samples/jewelry-stores-sample.xlsx",
-                    contacts: "40,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Wine & Distilled Beverages",
-                    slug: "wine-and-distilled-beverages",
-                    keywords: "wine distilled beverages spirits liquor winery distributors",
-                    icon: "store",
-                    titleHtml: "Wine &amp; Distilled Beverages Email List",
-                    subtitle: "Connect with wineries, distilleries, and beverage businesses across the U.S.",
-                    bullets: [
-                        "Wineries, Vineyards & Tasting Rooms",
-                        "Craft Distilleries & Spirits Producers",
-                        "Wine & Beverage Distributors",
-                        "Founders, Winemakers & Buyers"
-                    ],
-                    image: "./databaseimages/wine-and-distilled-beverages.jpg",
-                    sample: "./samples/wine-and-distilled-beverages-sample.xlsx",
-                    contacts: "38,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Glass and Glazing",
-                    slug: "glass-and-glazing",
-                    keywords: "glass glazing windows storefront commercial glass contractors",
-                    icon: "blueprint",
-                    titleHtml: "Glass &amp; Glazing Contractors Email List",
-                    subtitle: "Reach glass and glazing contractors across the U.S.",
-                    bullets: [
-                        "Commercial Storefront & Curtain Wall Glaziers",
-                        "Architectural & Custom Glass Installers",
-                        "Window & Glass Repair Contractors",
-                        "Glazing Contractors & Estimators"
-                    ],
-                    image: "./databaseimages/glass-and-glazing.jpg",
-                    sample: "./samples/glass-and-glazing-sample.xlsx",
-                    contacts: "34,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Floor Laying & Floor Work",
-                    slug: "floor-laying-and-floor-work",
-                    keywords: "floor laying floor work flooring tile hardwood carpet contractors",
-                    icon: "gear",
-                    titleHtml: "Flooring Contractors Email list",
-                    subtitle: "Connect with flooring contractors and installers across the U.S.",
-                    bullets: [
-                        "Hardwood, Tile & Laminate Installers",
-                        "Commercial & Resilient Flooring Firms",
-                        "Carpet & Floor Refinishing Contractors",
-                        "Flooring Owners & Project Leads"
-                    ],
-                    image: "./databaseimages/floor-laying-and-floor-work.jpg",
-                    sample: "./samples/floor-laying-and-floor-work-sample.xlsx",
-                    contacts: "78,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "CPA - Certified Public Accountant",
-                    slug: "cpa-certified-public-accountant",
-                    keywords: "cpa certified public accountant accounting tax audit bookkeeping",
-                    icon: "bank",
-                    titleHtml: "CPA Email List",
-                    subtitle: "Reach CPAs and accounting practices across the U.S.",
-                    bullets: [
-                        "Certified Public Accounting Firms",
-                        "Tax, Audit & Advisory Practices",
-                        "Bookkeeping & Fractional CFO Firms",
-                        "Managing Partners & CPAs"
-                    ],
-                    image: "./databaseimages/cpa-certified-public-accountant.jpg",
-                    sample: "./samples/cpa-certified-public-accountant-sample.xlsx",
-                    contacts: "125,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Property Management",
-                    slug: "property-management",
-                    keywords: "property management property managers apartments multifamily landlords",
-                    icon: "property",
-                    titleHtml: "Property Management Email List",
-                    subtitle: "Reach residential and commercial property managers across the U.S.",
-                    bullets: [
-                        "Residential & Multifamily Property Managers",
-                        "Commercial Building Management Firms",
-                        "HOA & Community Association Managers",
-                        "Portfolio Directors & Owners"
-                    ],
-                    image: "./databaseimages/property-management.jpg",
-                    sample: "./samples/property-management-sample.xlsx",
-                    contacts: "110,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Auto Repair & Body Shops",
-                    slug: "auto-repair-and-body-shops",
-                    keywords: "auto repair body shops collision centers mechanics car service",
-                    icon: "truck",
-                    titleHtml: "Auto Repair &amp; Body Shops<br>Database",
-                    subtitle: "Connect with automotive repair and collision shops across the U.S.",
-                    bullets: [
-                        "Independent Auto Repair & Mechanic Shops",
-                        "Collision & Auto Body Repair Centers",
-                        "Tire, Brake & Maintenance Garages",
-                        "Shop Owners & Service Managers"
-                    ],
-                    image: "./databaseimages/auto-repair-and-body-shops.jpg",
-                    sample: "./samples/auto-repair-and-body-shops-sample.xlsx",
-                    contacts: "195,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Pest Control",
-                    slug: "pest-control",
-                    keywords: "pest control exterminators termite rodents sanitation property",
-                    icon: "shield",
-                    titleHtml: "Pest Control<br>Database",
-                    subtitle: "Reach pest control and extermination companies across the U.S.",
-                    bullets: [
-                        "Residential & Commercial Pest Control",
-                        "Termite, Rodent & Wildlife Specialists",
-                        "Multi-Branch Pest Service Providers",
-                        "Owners & Operations Managers"
-                    ],
-                    image: "./databaseimages/pest-control.jpg",
-                    sample: "./samples/pest-control-sample.xlsx",
-                    contacts: "44,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Freight, Trucking & Logistics",
-                    slug: "freight-trucking-and-logistics",
-                    keywords: "freight trucking logistics shipping supply chain transport",
-                    icon: "truck",
-                    titleHtml: "Freight, Trucking &amp; Logistics<br>Database",
-                    subtitle: "Connect with trucking carriers and logistics firms across the U.S.",
-                    bullets: [
-                        "Trucking Fleets & Freight Carriers",
-                        "3PL & Supply Chain Logistics Firms",
-                        "Warehousing & Distribution Operators",
-                        "Fleet Owners & Logistics Directors"
-                    ],
-                    image: "./databaseimages/freight-trucking-and-logistics.jpg",
-                    sample: "./samples/freight-trucking-and-logistics-sample.xlsx",
-                    contacts: "165,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Dental Practices",
-                    slug: "dental-practices",
-                    keywords: "dental practices dentists orthodontists dental clinics oral care",
-                    icon: "medical",
-                    titleHtml: "Dental Practices<br>Database",
-                    subtitle: "Reach dental clinics, dentists, and oral specialists across the U.S.",
-                    bullets: [
-                        "General & Family Dental Practices",
-                        "Orthodontic, Oral Surgery & Cosmetic Clinics",
-                        "Multi-Location Dental Groups (DSOs)",
-                        "Dentists & Practice Administrators"
-                    ],
-                    image: "./databaseimages/dental-practices.jpg",
-                    sample: "./samples/dental-practices-sample.xlsx",
-                    contacts: "150,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "IT Services / Managed IT (MSP)",
-                    slug: "it-services-managed-it-msp",
-                    keywords: "it services managed it msp cybersecurity cloud network support",
-                    icon: "tech",
-                    titleHtml: "IT Services &amp; MSP<br>Database",
-                    subtitle: "Connect with managed IT providers and tech support firms across the U.S.",
-                    bullets: [
-                        "Managed Service Providers (MSPs)",
-                        "Cybersecurity & Cloud Support Firms",
-                        "IT Consulting & Network Integrators",
-                        "CTOs, Founders & Service Directors"
-                    ],
-                    image: "./databaseimages/it-services-managed-it-msp.jpg",
-                    sample: "./samples/it-services-managed-it-msp-sample.xlsx",
-                    contacts: "118,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                },
-                {
-                    name: "Marketing & Advertising Agencies",
-                    slug: "marketing-and-advertising-agencies",
-                    keywords: "marketing advertising agencies digital seo branding media",
-                    icon: "chart",
-                    titleHtml: "Marketing &amp; Advertising<br>Database",
-                    subtitle: "Reach marketing, branding, and ad agencies across the U.S.",
-                    bullets: [
-                        "Digital Marketing & SEO Agencies",
-                        "Full-Service Advertising & Creative Shops",
-                        "Branding, PR & Media Buying Firms",
-                        "Agency Founders & Account Leaders"
-                    ],
-                    image: "./databaseimages/marketing-and-advertising-agencies.jpg",
-                    sample: "./samples/marketing-and-advertising-agencies-sample.xlsx",
-                    contacts: "132,000+",
-                    coverage: "USA",
-                    updated: "Monthly"
-                }
+                { name: "Agriculture Crops", slug: "agriculture-crops", keywords: "agriculture crops farming crop production agribusiness growers", icon: "tree", titleHtml: "Agriculture Crops Email List", subtitle: "Reach crop producers and agribusiness operations across the U.S.", bullets: ["Crop Farms & Grain Growers", "Produce & Specialty Crop Producers", "Agribusiness & Farm Operators", "Agricultural Supply Decision-Makers"], image: "./databaseimages/agriculture-crops.jpg", sample: "./samples/agriculture-crops-sample.xlsx", contacts: "120,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Agriculture Livestock", slug: "agriculture-livestock", keywords: "agriculture livestock cattle ranching dairy poultry farms", icon: "tree", titleHtml: "Agriculture Livestock Email List", subtitle: "Connect with livestock, dairy, and ranching businesses across the U.S.", bullets: ["Cattle Ranches & Feedlots", "Dairy & Poultry Operations", "Livestock Breeders & Producers", "Ranch & Farm Managers"], image: "./databaseimages/agriculture-livestock.jpg", sample: "./samples/agriculture-livestock-sample.xlsx", contacts: "95,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Oil & Gas Extraction", slug: "oil-and-gas-extraction", keywords: "oil gas extraction drilling petroleum energy exploration", icon: "factory", titleHtml: "Oil &amp; Gas Extraction Database", subtitle: "Reach exploration, drilling, and energy operators across the U.S.", bullets: ["Crude Petroleum & Natural Gas Producers", "Drilling & Field Operations Firms", "Energy & Exploration Companies", "Operations & Procurement Leaders"], image: "./databaseimages/oil-and-gas-extraction.jpg", sample: "./samples/oil-and-gas-extraction-sample.xlsx", contacts: "65,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Construction - General Contractors", slug: "construction-general-contractors", keywords: "construction general contractors builders commercial residential projects", icon: "helmet", titleHtml: "General Contractors Email List", subtitle: "Connect with licensed general contractors across the U.S.", bullets: ["Commercial General Contractors", "Residential Custom Builders", "Design-Build Construction Firms", "Estimators & Project Owners"], image: "./databaseimages/construction-general-contractors.jpg", sample: "./samples/construction-general-contractors-sample.xlsx", contacts: "240,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Construction - Special Trade Contractors", slug: "construction-special-trade-contractors", keywords: "construction special trade contractors subcontractors masonry concrete trades", icon: "helmet", titleHtml: "Special Trade Contractors Database", subtitle: "Reach specialty trade subcontractors across the U.S.", bullets: ["Masonry, Concrete & Structural Trades", "Drywall, Painting & Framing Contractors", "Specialty Excavation & Site Trades", "Trade Business Owners & Foremen"], image: "./databaseimages/construction-special-trade-contractors.jpg", sample: "./samples/construction-special-trade-contractors-sample.xlsx", contacts: "310,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Building Materials and Hardware", slug: "building-materials-and-hardware", keywords: "building materials hardware lumber supplies supply stores contractors", icon: "store", titleHtml: "Building Materials &amp; Hardware Database", subtitle: "Reach building supply dealers and hardware retailers across the U.S.", bullets: ["Lumber & Building Material Yards", "Hardware Stores & Supply Centers", "Construction Material Distributors", "Store & Purchasing Managers"], image: "./databaseimages/building-materials-and-hardware.jpg", sample: "./samples/building-materials-and-hardware-sample.xlsx", contacts: "85,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Used and New Car Dealers", slug: "used-and-new-car-dealers", keywords: "used new car dealers auto dealerships vehicle sales automotive", icon: "truck", titleHtml: "Car Dealerships Database", subtitle: "Connect with new and used auto dealerships across the U.S.", bullets: ["Franchise New Car Dealerships", "Independent Used Auto Dealers", "Fleet & Commercial Vehicle Dealers", "General Managers & Dealer Principals"], image: "./databaseimages/used-and-new-car-dealers.jpg", sample: "./samples/used-and-new-car-dealers-sample.xlsx", contacts: "110,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Hotels and Restaurants", slug: "hotels-and-restaurants", keywords: "hotels restaurants hospitality lodging dining catering food service", icon: "store", titleHtml: "Hotels &amp; Restaurants Email List", subtitle: "Reach hospitality and foodservice establishments across the U.S.", bullets: ["Independent & Chain Restaurants", "Hotels, Motels & Lodging Groups", "Cafes, Bars & Catering Services", "Owners, GMs & F&B Buyers"], image: "./databaseimages/hotels-and-restaurants.jpg", sample: "./samples/hotels-and-restaurants-sample.xlsx", contacts: "450,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Apparel & Accessory Stores", slug: "apparel-and-accessory-stores", keywords: "apparel accessory stores clothing fashion retail boutiques", icon: "store", titleHtml: "Apparel &amp; Accessory Stores Database", subtitle: "Reach clothing and accessory retailers across the U.S.", bullets: ["Apparel Boutiques & Clothing Stores", "Footwear & Accessory Retailers", "Specialty Fashion Chains", "Retail Owners & Merchandising Buyers"], image: "./databaseimages/apparel-and-accessory-stores.jpg", sample: "./samples/apparel-and-accessory-stores-sample.xlsx", contacts: "145,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Real Estate", slug: "real-estate", keywords: "real estate realtors agents brokers residential property sales", icon: "building", titleHtml: "Real Estate Email List", subtitle: "Reach real estate professionals across the U.S.", bullets: ["Real Estate Agents & Brokers", "Realtors & Listing Specialists", "Real Estate Brokerages & Firms", "Buyer & Seller Representatives"], image: "./databaseimages/real-estate.jpg", sample: "./samples/real-estate-sample.xlsx", contacts: "200,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Commercial Real Estate", slug: "commercial-real-estate", keywords: "commercial real estate cre office retail industrial property brokers", icon: "building", titleHtml: "Commercial Real Estate Database", subtitle: "Connect with commercial real estate professionals across the U.S.", bullets: ["CRE Brokers & Leasing Agents", "Commercial Investment & Advisory Firms", "Retail, Office & Industrial Specialists", "Managing Partners & Deal Teams"], image: "./databaseimages/commercial-real-estate.jpg", sample: "./samples/commercial-real-estate-sample.xlsx", contacts: "90,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Mortgage Companies", slug: "mortgage-companies", keywords: "mortgage companies lenders loan officers home loans financing", icon: "bank", titleHtml: "Mortgage Companies Database", subtitle: "Reach mortgage lenders and loan origination firms across the U.S.", bullets: ["Mortgage Bankers & Direct Lenders", "Mortgage Brokerage Firms", "Loan Officers & Branch Managers", "Refinance & Purchase Lending Teams"], image: "./databaseimages/mortgage-companies.jpg", sample: "./samples/mortgage-companies-sample.xlsx", contacts: "105,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Insurance Agents and Brokers", slug: "insurance-agents-and-brokers", keywords: "insurance agents brokers commercial personal coverage policies", icon: "shield", titleHtml: "Insurance Agents &amp; Brokers Database", subtitle: "Connect with independent agencies and brokers across the U.S.", bullets: ["Commercial & P&C Insurance Brokers", "Independent Insurance Agencies", "Life, Health & Benefits Advisors", "Agency Principals & Producers"], image: "./databaseimages/insurance-agents-and-brokers.jpg", sample: "./samples/insurance-agents-and-brokers-sample.xlsx", contacts: "180,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Home Inspection", slug: "home-inspection", keywords: "home inspection inspectors residential property inspection", icon: "home", titleHtml: "Home Inspectors Email List", subtitle: "Reach licensed home inspectors businesses across the U.S.", bullets: ["Residential Home Inspectors", "Multi-Inspector Inspection Firms", "Pre-Purchase & Radon Specialists", "Inspection Business Owners"], image: "./databaseimages/home-inspection.jpg", sample: "./samples/home-inspection-sample.xlsx", contacts: "45,000+", coverage: "USA", updated: "Monthly" },
+                { name: "HVAC Contractors", slug: "hvac-contractors", keywords: "hvac contractors heating ventilation air conditioning cooling", icon: "hvac", titleHtml: "HVAC Contractors Email List", subtitle: "Connect with heating and air conditioning contractors across the U.S.", bullets: ["Residential HVAC Service Contractors", "Commercial Heating & Cooling Firms", "HVAC Installation & Maintenance Pros", "Service Managers & Owners"], image: "./databaseimages/hvac-contractors.jpg", sample: "./samples/hvac-contractors-sample.xlsx", contacts: "135,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Janitorial Services", slug: "janitorial-services", keywords: "janitorial services commercial cleaning sanitation office cleaning", icon: "sparkle", titleHtml: "Janitorial Services Email List", subtitle: "Reach commercial cleaning and janitorial providers across the U.S.", bullets: ["Commercial Janitorial & Office Cleaning", "Facility Sanitation & Deep Cleaning", "Post-Construction Cleaning Firms", "Operations Directors & Owners"], image: "./databaseimages/janitorial-services.jpg", sample: "./samples/janitorial-services-sample.xlsx", contacts: "160,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Barber Shops", slug: "barber-shops", keywords: "barber shops barbers grooming hair care local shops", icon: "sparkle", titleHtml: "Barber Shops Email List", subtitle: "Reach local barber shops and grooming studios across the U.S.", bullets: ["Traditional & Modern Barber Shops", "Men's Grooming Lounges", "Multi-Chair Barbershop Studios", "Shop Owners & Master Barbers"], image: "./databaseimages/barber-shops.jpg", sample: "./samples/barber-shops-sample.xlsx", contacts: "75,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Photography", slug: "photography", keywords: "photography photographers studios commercial event real estate photos", icon: "sparkle", titleHtml: "Photographers Email list", subtitle: "Connect with photographers and photo studios across the U.S.", bullets: ["Commercial & Product Photographers", "Real Estate & Architectural Shooters", "Event, Portrait & Wedding Studios", "Studio Owners & Creative Leads"], image: "./databaseimages/photography.jpg", sample: "./samples/photography-sample.xlsx", contacts: "95,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Plumbing", slug: "plumbing", keywords: "plumbing plumbers pipefitting drains water heaters contractors", icon: "bolt", titleHtml: "Plumbing Contractors Email List", subtitle: "Reach licensed plumbing contractors across the U.S.", bullets: ["Residential Plumbing & Drain Pros", "Commercial & Mechanical Plumbers", "Water Heater & Pipe Repair Firms", "Master Plumbers & Business Owners"], image: "./databaseimages/plumbing.jpg", sample: "./samples/plumbing-sample.xlsx", contacts: "130,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Roofing", slug: "roofing", keywords: "roofing roofers roof repair replacement commercial residential", icon: "roof", titleHtml: "Roofing Contractors Email List", subtitle: "Connect with residential and commercial roofers across the U.S.", bullets: ["Residential Roof Repair & Replacement", "Commercial Roofing Contractors", "Storm Damage & Restoration Roofers", "Roofing Owners & Estimators"], image: "./databaseimages/roofing.jpg", sample: "./samples/roofing-sample.xlsx", contacts: "115,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Golf Course", slug: "golf-course", keywords: "golf course country clubs golf facilities turf maintenance", icon: "tree", titleHtml: "Golf Course Email List", subtitle: "Reach golf courses, country clubs, and turf managers across the U.S.", bullets: ["Public & Municipal Golf Courses", "Private Country Clubs & Resorts", "Golf Superintendents & Turf Teams", "Club Managers & Pro Shop Buyers"], image: "./databaseimages/golf-course.jpg", sample: "./samples/golf-course-sample.xlsx", contacts: "25,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Education Services", slug: "education-services", keywords: "education services schools tutoring training academies learning", icon: "briefcase", titleHtml: "Education Institutions Email List", subtitle: "Reach schools, training centers, and education providers across the U.S.", bullets: ["Private Schools & Learning Academies", "Tutoring & Test Prep Centers", "Vocational & Corporate Training Firms", "Directors, Principals & Administrators"], image: "./databaseimages/education-services.jpg", sample: "./samples/education-services-sample.xlsx", contacts: "155,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Sign Boards", slug: "sign-boards", keywords: "sign boards signage signs banners outdoor advertising fabrication", icon: "blueprint", titleHtml: "Signage Companies Database", subtitle: "Connect with sign makers and signage fabricators across the U.S.", bullets: ["Custom Sign & Banner Fabricators", "Commercial & Storefront Signage Firms", "Digital & Outdoor Display Makers", "Sign Shop Owners & Estimators"], image: "./databaseimages/sign-boards.jpg", sample: "./samples/sign-boards-sample.xlsx", contacts: "42,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Health Services", slug: "health-services", keywords: "health services healthcare clinics medical providers wellness", icon: "medical", titleHtml: "Health Services Email List", subtitle: "Reach medical clinics and healthcare providers across the U.S.", bullets: ["Outpatient & Specialty Medical Clinics", "Urgent Care & Wellness Centers", "Physicians & Healthcare Practitioners", "Practice Managers & Clinic Directors"], image: "./databaseimages/health-services.jpg", sample: "./samples/health-services-sample.xlsx", contacts: "380,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Legal Services", slug: "legal-services", keywords: "legal services law firms attorneys lawyers corporate counsel", icon: "briefcase", titleHtml: "Legal Services Email List", subtitle: "Connect with law firms and legal practices across the U.S.", bullets: ["Law Firms & Solo Legal Practices", "Corporate, Litigation & Family Attorneys", "Real Estate, Injury & Business Lawyers", "Managing Partners & Firm Administrators"], image: "./databaseimages/legal-services.jpg", sample: "./samples/legal-services-sample.xlsx", contacts: "215,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Architects", slug: "architects", keywords: "architects architecture design firms building plans commercial", icon: "blueprint", titleHtml: "Architects Email List", subtitle: "Reach architecture firms and licensed architects across the U.S.", bullets: ["Commercial & Residential Architecture Firms", "Licensed Architects & Project Principals", "Architectural Design & Planning Studios", "Studio Partners & Specifiers"], image: "./databaseimages/architects.jpg", sample: "./samples/architects-sample.xlsx", contacts: "68,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Interior Designers", slug: "interior-designers", keywords: "interior designers interior design decorators residential commercial spaces", icon: "blueprint", titleHtml: "Interior Designers Email List", subtitle: "Connect with interior design studios and decorators across the U.S.", bullets: ["Residential Interior Designers", "Commercial & Hospitality Design Firms", "Space Planners & Staging Decorators", "Principal Designers & Studio Buyers"], image: "./databaseimages/interior-designers.jpg", sample: "./samples/interior-designers-sample.xlsx", contacts: "82,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Pet Stores", slug: "pet-stores", keywords: "pet stores pet supplies grooming animal retail shops", icon: "store", titleHtml: "Pet Stores Email List", subtitle: "Reach pet supply shops and grooming retailers across the U.S.", bullets: ["Independent Pet Supply Stores", "Pet Grooming & Retail Shops", "Specialty Food & Accessory Retailers", "Store Owners & Purchasing Buyers"], image: "./databaseimages/pet-stores.jpg", sample: "./samples/pet-stores-sample.xlsx", contacts: "48,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Gift Stores", slug: "gift-stores", keywords: "gift stores gift shops specialty retail novelty souvenirs", icon: "store", titleHtml: "Gift Stores Email List", subtitle: "Connect with gift shops and specialty retailers across the U.S.", bullets: ["Gift Shops & Specialty Boutiques", "Souvenir, Novelty & Seasonal Stores", "Home & Curated Gift Retailers", "Shop Owners & Retail Buyers"], image: "./databaseimages/gift-stores.jpg", sample: "./samples/gift-stores-sample.xlsx", contacts: "62,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Lawn Services", slug: "lawn-services", keywords: "lawn services landscaping lawn care mowing turf groundskeeping", icon: "tree", titleHtml: "Lawn Services Database", subtitle: "Reach lawn care and landscaping businesses across the U.S.", bullets: ["Lawn Maintenance & Mowing Services", "Landscape Design & Installation Firms", "Commercial Groundskeeping Providers", "Owners & Operations Managers"], image: "./databaseimages/lawn-services.jpg", sample: "./samples/lawn-services-sample.xlsx", contacts: "175,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Jewelry Stores", slug: "jewelry-stores", keywords: "jewelry stores jewelers fine jewelry watches retail", icon: "sparkle", titleHtml: "Jewelry Stores Database", subtitle: "Reach fine jewelers and watch retailers across the U.S.", bullets: ["Independent & Fine Jewelry Stores", "Custom Jewelers & Repair Shops", "Watch & Luxury Accessory Retailers", "Store Owners & Buyers"], image: "./databaseimages/jewelry-stores.jpg", sample: "./samples/jewelry-stores-sample.xlsx", contacts: "40,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Wine & Distilled Beverages", slug: "wine-and-distilled-beverages", keywords: "wine distilled beverages spirits liquor winery distributors", icon: "store", titleHtml: "Wine &amp; Distilled Beverages Email List", subtitle: "Connect with wineries, distilleries, and beverage businesses across the U.S.", bullets: ["Wineries, Vineyards & Tasting Rooms", "Craft Distilleries & Spirits Producers", "Wine & Beverage Distributors", "Founders, Winemakers & Buyers"], image: "./databaseimages/wine-and-distilled-beverages.jpg", sample: "./samples/wine-and-distilled-beverages-sample.xlsx", contacts: "38,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Glass and Glazing", slug: "glass-and-glazing", keywords: "glass glazing windows storefront commercial glass contractors", icon: "blueprint", titleHtml: "Glass &amp; Glazing Contractors Email List", subtitle: "Reach glass and glazing contractors across the U.S.", bullets: ["Commercial Storefront & Curtain Wall Glaziers", "Architectural & Custom Glass Installers", "Window & Glass Repair Contractors", "Glazing Contractors & Estimators"], image: "./databaseimages/glass-and-glazing.jpg", sample: "./samples/glass-and-glazing-sample.xlsx", contacts: "34,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Floor Laying & Floor Work", slug: "floor-laying-and-floor-work", keywords: "floor laying floor work flooring tile hardwood carpet contractors", icon: "gear", titleHtml: "Flooring Contractors Email list", subtitle: "Connect with flooring contractors and installers across the U.S.", bullets: ["Hardwood, Tile & Laminate Installers", "Commercial & Resilient Flooring Firms", "Carpet & Floor Refinishing Contractors", "Flooring Owners & Project Leads"], image: "./databaseimages/floor-laying-and-floor-work.jpg", sample: "./samples/floor-laying-and-floor-work-sample.xlsx", contacts: "78,000+", coverage: "USA", updated: "Monthly" },
+                { name: "CPA - Certified Public Accountant", slug: "cpa-certified-public-accountant", keywords: "cpa certified public accountant accounting tax audit bookkeeping", icon: "bank", titleHtml: "CPA Email List", subtitle: "Reach CPAs and accounting practices across the U.S.", bullets: ["Certified Public Accounting Firms", "Tax, Audit & Advisory Practices", "Bookkeeping & Fractional CFO Firms", "Managing Partners & CPAs"], image: "./databaseimages/cpa-certified-public-accountant.jpg", sample: "./samples/cpa-certified-public-accountant-sample.xlsx", contacts: "125,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Property Management", slug: "property-management", keywords: "property management property managers apartments multifamily landlords", icon: "property", titleHtml: "Property Management Email List", subtitle: "Reach residential and commercial property managers across the U.S.", bullets: ["Residential & Multifamily Property Managers", "Commercial Building Management Firms", "HOA & Community Association Managers", "Portfolio Directors & Owners"], image: "./databaseimages/property-management.jpg", sample: "./samples/property-management-sample.xlsx", contacts: "110,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Auto Repair & Body Shops", slug: "auto-repair-and-body-shops", keywords: "auto repair body shops collision centers mechanics car service", icon: "truck", titleHtml: "Auto Repair &amp; Body Shops<br>Database", subtitle: "Connect with automotive repair and collision shops across the U.S.", bullets: ["Independent Auto Repair & Mechanic Shops", "Collision & Auto Body Repair Centers", "Tire, Brake & Maintenance Garages", "Shop Owners & Service Managers"], image: "./databaseimages/auto-repair-and-body-shops.jpg", sample: "./samples/auto-repair-and-body-shops-sample.xlsx", contacts: "195,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Pest Control", slug: "pest-control", keywords: "pest control exterminators termite rodents sanitation property", icon: "shield", titleHtml: "Pest Control<br>Database", subtitle: "Reach pest control and extermination companies across the U.S.", bullets: ["Residential & Commercial Pest Control", "Termite, Rodent & Wildlife Specialists", "Multi-Branch Pest Service Providers", "Owners & Operations Managers"], image: "./databaseimages/pest-control.jpg", sample: "./samples/pest-control-sample.xlsx", contacts: "44,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Freight, Trucking & Logistics", slug: "freight-trucking-and-logistics", keywords: "freight trucking logistics shipping supply chain transport", icon: "truck", titleHtml: "Freight, Trucking &amp; Logistics<br>Database", subtitle: "Connect with trucking carriers and logistics firms across the U.S.", bullets: ["Trucking Fleets & Freight Carriers", "3PL & Supply Chain Logistics Firms", "Warehousing & Distribution Operators", "Fleet Owners & Logistics Directors"], image: "./databaseimages/freight-trucking-and-logistics.jpg", sample: "./samples/freight-trucking-and-logistics-sample.xlsx", contacts: "165,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Dental Practices", slug: "dental-practices", keywords: "dental practices dentists orthodontists dental clinics oral care", icon: "medical", titleHtml: "Dental Practices<br>Database", subtitle: "Reach dental clinics, dentists, and oral specialists across the U.S.", bullets: ["General & Family Dental Practices", "Orthodontic, Oral Surgery & Cosmetic Clinics", "Multi-Location Dental Groups (DSOs)", "Dentists & Practice Administrators"], image: "./databaseimages/dental-practices.jpg", sample: "./samples/dental-practices-sample.xlsx", contacts: "150,000+", coverage: "USA", updated: "Monthly" },
+                { name: "IT Services / Managed IT (MSP)", slug: "it-services-managed-it-msp", keywords: "it services managed it msp cybersecurity cloud network support", icon: "tech", titleHtml: "IT Services &amp; MSP<br>Database", subtitle: "Connect with managed IT providers and tech support firms across the U.S.", bullets: ["Managed Service Providers (MSPs)", "Cybersecurity & Cloud Support Firms", "IT Consulting & Network Integrators", "CTOs, Founders & Service Directors"], image: "./databaseimages/it-services-managed-it-msp.jpg", sample: "./samples/it-services-managed-it-msp-sample.xlsx", contacts: "118,000+", coverage: "USA", updated: "Monthly" },
+                { name: "Marketing & Advertising Agencies", slug: "marketing-and-advertising-agencies", keywords: "marketing advertising agencies digital seo branding media", icon: "chart", titleHtml: "Marketing &amp; Advertising<br>Database", subtitle: "Reach marketing, branding, and ad agencies across the U.S.", bullets: ["Digital Marketing & SEO Agencies", "Full-Service Advertising & Creative Shops", "Branding, PR & Media Buying Firms", "Agency Founders & Account Leaders"], image: "./databaseimages/marketing-and-advertising-agencies.jpg", sample: "./samples/marketing-and-advertising-agencies-sample.xlsx", contacts: "132,000+", coverage: "USA", updated: "Monthly" }
             ];
 
-            // Build fast lookup map by industry name
             const DB_BY_NAME = {};
             DATABASES.forEach(function (db) {
                 DB_BY_NAME[db.name.trim().toLowerCase()] = db;
             });
 
-            // 3. STATE VARIABLES
             const gridEl = document.getElementById("databaseGrid");
             const searchInput = document.getElementById("databaseSearch");
             const searchButton = document.getElementById("databaseSearchButton");
@@ -2179,7 +1233,6 @@
             let activeList = DATABASES.slice();
             let currentIndustryIndex = 0;
 
-            // 4. POPUP MODAL CONTROLS FOR ALL 42 INDUSTRIES (.jpg + .png + fallback support)
             const popupBackdrop = document.getElementById("industryPopup");
             const popupClose = document.getElementById("dbPopupClose");
             const popupBack = document.getElementById("dbPopupBack");
@@ -2197,16 +1250,13 @@
             function applyPopupImage(db) {
                 if (!popupImage) return;
                 const slug = db.slug || "";
-                const candidates = [];
+                const candidates = [
+                    db.image,
+                    slug ? `./databaseimages/${slug}.jpg` : "",
+                    slug ? `./databaseimages/${slug}.png` : "",
+                    FALLBACK_IMAGE
+                ].filter(Boolean);
 
-                if (db.image) candidates.push(db.image);
-                if (slug) {
-                    candidates.push(`./databaseimages/${slug}.jpg`);
-                    candidates.push(`./databaseimages/${slug}.png`);
-                }
-                candidates.push(FALLBACK_IMAGE);
-
-                // Deduplicate while preserving order
                 const queue = Array.from(new Set(candidates));
                 let index = 0;
 
@@ -2214,69 +1264,37 @@
                     if (index >= queue.length) return;
                     const src = queue[index++];
                     const tester = new Image();
-                    tester.onload = function () {
-                        popupImage.style.backgroundImage = `url('${src}')`;
-                    };
-                    tester.onerror = function () {
-                        tryNext();
-                    };
+                    tester.onload = function () { popupImage.style.backgroundImage = `url('${src}')`; };
+                    tester.onerror = tryNext;
                     tester.src = src;
                 }
-
                 tryNext();
             }
 
             function renderPopupContent(db) {
                 if (!db || !popupBackdrop) return;
-
-                if (popupTitle) {
-                    popupTitle.innerHTML = db.titleHtml || `${db.name}<br>Database`;
-                }
-                if (popupSubtitle) {
-                    popupSubtitle.textContent = db.subtitle || `Reach ${db.name.toLowerCase()} professionals across the U.S.`;
-                }
-                if (popupBullets) {
-                    const bullets = Array.isArray(db.bullets) ? db.bullets : [];
-                    popupBullets.innerHTML = bullets.map(function (item) {
-                        return `
-                            <li>
-                                <span class="db-popup-check" aria-hidden="true">✓</span>
-                                <span>${item}</span>
-                            </li>
-                        `;
-                    }).join("");
-                }
-
+                popupTitle.innerHTML = db.titleHtml || `${db.name}<br>Database`;
+                popupSubtitle.textContent = db.subtitle || `Reach ${db.name.toLowerCase()} professionals across the U.S.`;
+                popupBullets.innerHTML = (db.bullets || []).map(function (item) {
+                    return `<li><span class="db-popup-check" aria-hidden="true">✓</span><span>${item}</span></li>`;
+                }).join("");
                 applyPopupImage(db);
-
-                if (popupSample) {
-                    const samplePath = db.sample || (db.slug ? `./samples/${db.slug}-sample.xlsx` : FALLBACK_SAMPLE);
-                    popupSample.href = samplePath;
-                    popupSample.setAttribute("download", "");
-                }
-
-                if (popupContacts) popupContacts.textContent = db.contacts || "100,000+";
-                if (popupCoverage) popupCoverage.textContent = db.coverage || "USA";
-                if (popupUpdated) {
-                    const freq = (db.updated || "Monthly").trim();
-                    popupUpdated.textContent = freq.toLowerCase().startsWith("updated") ? freq : `Updated ${freq}`;
-                }
+                popupSample.href = db.sample || (db.slug ? `./samples/${db.slug}-sample.xlsx` : FALLBACK_SAMPLE);
+                popupSample.setAttribute("download", "");
+                popupContacts.textContent = db.contacts || "100,000+";
+                popupCoverage.textContent = db.coverage || "USA";
+                const freq = (db.updated || "Monthly").trim();
+                popupUpdated.textContent = freq.toLowerCase().startsWith("updated") ? freq : `Updated ${freq}`;
             }
 
             function openIndustryPopup(industryName) {
                 const key = (industryName || "").trim().toLowerCase();
                 const db = DB_BY_NAME[key];
                 if (!db || !popupBackdrop) return;
-
-                // Track current index within activeList (falls back to DATABASES if needed)
                 const list = activeList.length > 0 ? activeList : DATABASES;
-                const foundIdx = list.findIndex(function (item) {
-                    return item.name.trim().toLowerCase() === key;
-                });
+                const foundIdx = list.findIndex(function (item) { return item.name.trim().toLowerCase() === key; });
                 currentIndustryIndex = foundIdx >= 0 ? foundIdx : 0;
-
                 renderPopupContent(db);
-
                 popupBackdrop.classList.add("is-open");
                 popupBackdrop.setAttribute("aria-hidden", "false");
                 document.body.style.overflow = "hidden";
@@ -2286,7 +1304,6 @@
                 if (!popupBackdrop?.classList.contains("is-open")) return;
                 const list = activeList.length > 0 ? activeList : DATABASES;
                 if (list.length === 0) return;
-
                 currentIndustryIndex = (currentIndustryIndex + direction + list.length) % list.length;
                 renderPopupContent(list[currentIndustryIndex]);
             }
@@ -2298,19 +1315,12 @@
                 document.body.style.overflow = "";
             }
 
-            if (gridEl) {
-                gridEl.addEventListener("click", function (event) {
-                    const card = event.target.closest(".db-card");
-                    if (!card) return;
-
-                    const link = event.target.closest(".db-card-link");
-                    if (link) {
-                        event.preventDefault();
-                    }
-
-                    openIndustryPopup(card.dataset.industry);
-                });
-            }
+            gridEl?.addEventListener("click", function (event) {
+                const card = event.target.closest(".db-card");
+                if (!card) return;
+                if (event.target.closest(".db-card-link")) event.preventDefault();
+                openIndustryPopup(card.dataset.industry);
+            });
 
             popupClose?.addEventListener("click", closeIndustryPopup);
             popupBack?.addEventListener("click", closeIndustryPopup);
@@ -2318,29 +1328,17 @@
             popupNext?.addEventListener("click", function () { stepIndustryPopup(1); });
 
             popupBackdrop?.addEventListener("click", function (event) {
-                if (event.target === popupBackdrop) {
-                    closeIndustryPopup();
-                }
+                if (event.target === popupBackdrop) closeIndustryPopup();
             });
 
             document.addEventListener("keydown", function (event) {
                 if (!popupBackdrop?.classList.contains("is-open")) return;
-
-                if (event.key === "Escape") {
-                    closeIndustryPopup();
-                } else if (event.key === "ArrowLeft") {
-                    event.preventDefault();
-                    stepIndustryPopup(-1);
-                } else if (event.key === "ArrowRight") {
-                    event.preventDefault();
-                    stepIndustryPopup(1);
-                }
+                if (event.key === "Escape") closeIndustryPopup();
+                else if (event.key === "ArrowLeft") { event.preventDefault(); stepIndustryPopup(-1); }
+                else if (event.key === "ArrowRight") { event.preventDefault(); stepIndustryPopup(1); }
             });
 
-            // 5. SEARCH, PAGINATION & RANDOM 15-SECOND INDUSTRY ROTATION
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
 
             function renderCardsList(list, animate) {
                 if (!gridEl) return;
@@ -2365,17 +1363,11 @@
 
             function renderPagination(totalItems, totalPages) {
                 if (!paginationEl) return;
-                if (totalItems <= ITEMS_PER_PAGE) {
-                    paginationEl.innerHTML = "";
-                    return;
-                }
-
+                if (totalItems <= ITEMS_PER_PAGE) { paginationEl.innerHTML = ""; return; }
                 let html = `<button type="button" class="db-page-btn db-arrow-btn" aria-label="Previous page" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>←</button>`;
-
                 for (let p = 1; p <= totalPages; p++) {
                     html += `<button type="button" class="db-page-btn ${p === currentPage ? "is-active" : ""}" data-page="${p}">${p}</button>`;
                 }
-
                 html += `<button type="button" class="db-page-btn db-arrow-btn" aria-label="Next page" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>→</button>`;
                 paginationEl.innerHTML = html;
             }
@@ -2383,33 +1375,22 @@
             function renderCurrentView(animate) {
                 const totalItems = activeList.length;
                 const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
-
                 if (currentPage > totalPages) currentPage = totalPages;
                 if (currentPage < 1) currentPage = 1;
-
                 const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-                const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, totalItems);
-                const pageSlice = activeList.slice(startIdx, endIdx);
-
-                renderCardsList(pageSlice, animate);
+                renderCardsList(activeList.slice(startIdx, Math.min(startIdx + ITEMS_PER_PAGE, totalItems)), animate);
                 renderPagination(totalItems, totalPages);
-
-                if (noResultsEl) {
-                    noResultsEl.style.display = totalItems === 0 ? "block" : "none";
-                }
+                if (noResultsEl) noResultsEl.style.display = totalItems === 0 ? "block" : "none";
             }
 
             function applySearchFilter() {
                 const query = (searchInput?.value || "").trim().toLowerCase();
                 currentPage = 1;
-                if (!query) {
-                    activeList = DATABASES.slice();
-                } else {
-                    activeList = DATABASES.filter(function (db) {
-                        const haystack = `${db.name} ${db.keywords} ${db.subtitle || ""}`.toLowerCase();
-                        return haystack.includes(query);
+                activeList = !query
+                    ? DATABASES.slice()
+                    : DATABASES.filter(function (db) {
+                        return `${db.name} ${db.keywords} ${db.subtitle || ""}`.toLowerCase().includes(query);
                     });
-                }
                 renderCurrentView(false);
             }
 
@@ -2417,26 +1398,17 @@
                 const copy = arr.slice();
                 for (let i = copy.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
-                    const temp = copy[i];
-                    copy[i] = copy[j];
-                    copy[j] = temp;
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
                 }
                 return copy;
             }
 
-            function rotateRandomIndustries() {
-                const query = (searchInput?.value || "").trim();
-                const isPopupOpen = popupBackdrop?.classList.contains("is-open");
-                if (query || isHoveringGrid || isPopupOpen) {
-                    return;
-                }
+            setInterval(function () {
+                if ((searchInput?.value || "").trim() || isHoveringGrid || popupBackdrop?.classList.contains("is-open")) return;
                 activeList = shuffleArray(DATABASES);
                 currentPage = 1;
                 renderCurrentView(true);
-            }
-
-            // Random 15-second industry rotation
-            setInterval(rotateRandomIndustries, ROTATE_INTERVAL_MS);
+            }, ROTATE_INTERVAL_MS);
 
             gridEl?.addEventListener("mouseenter", function () { isHoveringGrid = true; });
             gridEl?.addEventListener("mouseleave", function () { isHoveringGrid = false; });
@@ -2455,15 +1427,11 @@
             searchInput?.addEventListener("input", applySearchFilter);
             searchButton?.addEventListener("click", applySearchFilter);
             searchInput?.addEventListener("keydown", function (event) {
-                if (event.key === "Enter") {
-                    event.preventDefault();
-                    applySearchFilter();
-                }
+                if (event.key === "Enter") { event.preventDefault(); applySearchFilter(); }
             });
 
             renderCurrentView(false);
         });
     </script>
-
 </body>
 </html>
