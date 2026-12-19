@@ -1176,17 +1176,21 @@
                     });
                 }
 
+
                 function spawnShootingStar(now) {
-                    const fromLeft = Math.random() < 0.5;
-                    shootingStars.push({
-                        x: fromLeft ? -30 : width + 30,
-                        y: Math.random() * height * 0.55,
-                        vx: (fromLeft ? 1 : -1) * (7.5 + Math.random() * 4.5),
-                        vy: 2.2 + Math.random() * 2.2,
-                        life: 0,
-                        maxLife: 45 + Math.random() * 20
-                    });
-                    lastShot = now;
+                const fromLeft = Math.random() < 0.5;
+                const vx = (fromLeft ? 1 : -1) * (7.5 + Math.random() * 4.5);
+                const targetDistance = width * 0.75; // 3/4 of the screen width
+
+                shootingStars.push({
+                x: fromLeft ? -30 : width + 30,
+                y: Math.random() * height * 0.55,
+                vx,
+                vy: 2.2 + Math.random() * 2.2,
+                life: 0,
+                maxLife: targetDistance / Math.abs(vx)
+                });
+                lastShot = now;
                 }
 
                 function frame(now) {
