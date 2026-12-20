@@ -266,9 +266,12 @@ body::after {
     display: inline-block;
     max-width: 100%;
     white-space: normal;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: normal;
+    text-align: center;
     line-height: 1.5;
     min-height: 1.5em;
+    padding-left: 0;
     padding-right: 4px;
     border-right: 2px solid gold;
     animation: blink 0.7s infinite;
@@ -282,7 +285,6 @@ body::after {
 @keyframes blink {
     50% { border-color: transparent; }
 }
-
 /* ==========================================================================
    5. PROGRESS STEPS FLOW
    ========================================================================== */
