@@ -906,7 +906,7 @@
     const dashboards = Array.from(document.querySelectorAll(".hero-dashboard"));
     if (!slides.length) return;
 
-    const PARAGRAPH_SPEED = 22;        // ms per char
+    const PARAGRAPH_SPEED = 65;        // slower typing (ms per character)
     const WAIT_AFTER_TYPING_MS = 3000; // 3s after paragraph finishes typing
 
     const slideData = slides.map((slide) => {
@@ -932,9 +932,10 @@
     async function typeParagraph(data, token) {
         if (!data.p) return;
         data.p.textContent = "";
-        for (const ch of data.bodyText) {
+
+        for (let i = 0; i < data.bodyText.length; i++) {
             if (token !== runToken) return;
-            data.p.textContent += ch;
+            data.p.textContent = data.bodyText.slice(0, i + 1);
             await wait(PARAGRAPH_SPEED);
         }
     }
@@ -943,14 +944,12 @@
         const token = ++runToken;
         const data = slideData[index];
 
-        // Title pops up immediately with the slide (untouched)
         slides.forEach((s, i) => {
             s.classList.toggle("active", i === index);
             s.classList.remove("typing-done");
         });
         setDashboard(dashboards[index] ? index : (dashboards.length ? 0 : -1));
 
-        // Only clear & type the paragraph
         if (data.p) data.p.textContent = "";
 
         await typeParagraph(data, token);
@@ -958,7 +957,6 @@
 
         data.slide.classList.add("typing-done");
 
-        // Wait 3 seconds after paragraph finishes typing
         await wait(WAIT_AFTER_TYPING_MS);
         if (token !== runToken) return;
 
