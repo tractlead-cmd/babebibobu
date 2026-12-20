@@ -260,27 +260,23 @@ body::after {
 }
 
 .slide p {
-    font-size: 22px;
-    margin-top: 20px;
+    font-size: clamp(14px, 2.2vw, 22px);
+    margin-top: 16px;
     color: #aaa;
-    overflow: hidden;
-    white-space: nowrap;
-    border-right: 2px solid gold;
     display: inline-block;
-    max-width: 0;
-    opacity: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    min-height: 1.5em;
+    padding-right: 4px;
+    border-right: 2px solid gold;
+    animation: blink 0.7s infinite;
 }
 
-.slide.active p {
-    opacity: 1;
-    animation:
-        typing 3s steps(60, end) forwards,
-        blink 0.7s infinite;
-}
-
-@keyframes typing {
-    from { max-width: 0; }
-    to { max-width: 1000px; }
+.slide.typing-done p {
+    border-right-color: transparent;
+    animation: none;
 }
 
 @keyframes blink {
