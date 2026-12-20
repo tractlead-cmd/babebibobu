@@ -458,7 +458,6 @@
         </div>
     </section>
 
-    <div class="section-divider"></div>
 
     <section class="segment-section">
         <div class="segment-container">
@@ -900,122 +899,76 @@
         document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
 
-    <!-- HERO CAROUSEL + TYPEWRITER SCRIPT -->
-    <script>
-    (() => {
-        const slides = Array.from(document.querySelectorAll(".slide"));
-        const dashboards = Array.from(document.querySelectorAll(".hero-dashboard"));
-        if (!slides.length) return;
+<!-- HERO CAROUSEL + TYPEWRITER SCRIPT -->
+<script>
+(() => {
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const dashboards = Array.from(document.querySelectorAll(".hero-dashboard"));
+    if (!slides.length) return;
 
-        const TITLE_SPEED = 45;            // ms per char
-        const PARAGRAPH_SPEED = 22;        // ms per char
-        const GAP_AFTER_TITLE = 250;       // brief beat between h1 and p
-        const WAIT_AFTER_TYPING_MS = 3000; // exact 3s after typewriter finishes
+    const PARAGRAPH_SPEED = 22;        // ms per char
+    const WAIT_AFTER_TYPING_MS = 3000; // 3s after paragraph finishes typing
 
-        const slideData = slides.map((slide) => {
-            const h1 = slide.querySelector("h1");
-            const p = slide.querySelector("p");
-            const titleChars = [];
+    const slideData = slides.map((slide) => {
+        const p = slide.querySelector("p");
+        return {
+            slide,
+            p,
+            bodyText: p ? p.textContent.trim() : ""
+        };
+    });
 
-            if (h1) {
-                const walk = (node, isGold) => {
-                    if (node.nodeType === Node.TEXT_NODE) {
-                        for (const ch of node.textContent) {
-                            titleChars.push({ ch, isGold });
-                        }
-                    } else if (node.nodeType === Node.ELEMENT_NODE) {
-                        const gold = isGold || node.tagName === "SPAN";
-                        node.childNodes.forEach((child) => walk(child, gold));
-                    }
-                };
-                h1.childNodes.forEach((n) => walk(n, false));
-            }
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-            return {
-                slide,
-                h1,
-                p,
-                titleChars,
-                bodyText: p ? p.textContent.trim() : ""
-            };
+    let currentIndex = 0;
+    let runToken = 0;
+
+    function setDashboard(index) {
+        dashboards.forEach((el, i) => {
+            el.classList.toggle("active-dashboard", i === index);
         });
+    }
 
-        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-        let currentIndex = 0;
-        let runToken = 0;
-
-        function setDashboard(index) {
-            dashboards.forEach((el, i) => {
-                el.classList.toggle("active-dashboard", i === index);
-            });
-        }
-
-        async function typeTitle(data, token) {
-            if (!data.h1) return;
-            data.h1.innerHTML = "";
-            let spanEl = null;
-
-            for (const { ch, isGold } of data.titleChars) {
-                if (token !== runToken) return;
-                if (isGold) {
-                    if (!spanEl) {
-                        spanEl = document.createElement("span");
-                        data.h1.appendChild(spanEl);
-                    }
-                    spanEl.textContent += ch;
-                } else {
-                    spanEl = null;
-                    data.h1.appendChild(document.createTextNode(ch));
-                }
-                await wait(TITLE_SPEED);
-            }
-        }
-
-        async function typeParagraph(data, token) {
-            if (!data.p) return;
-            data.p.textContent = "";
-            for (const ch of data.bodyText) {
-                if (token !== runToken) return;
-                data.p.textContent += ch;
-                await wait(PARAGRAPH_SPEED);
-            }
-        }
-
-        async function runSlide(index) {
-            const token = ++runToken;
-            const data = slideData[index];
-
-            slides.forEach((s, i) => {
-                s.classList.toggle("active", i === index);
-                s.classList.remove("typing-done");
-            });
-            setDashboard(dashboards[index] ? index : (dashboards.length ? 0 : -1));
-
-            if (data.h1) data.h1.innerHTML = "";
-            if (data.p) data.p.textContent = "";
-
-            await typeTitle(data, token);
+    async function typeParagraph(data, token) {
+        if (!data.p) return;
+        data.p.textContent = "";
+        for (const ch of data.bodyText) {
             if (token !== runToken) return;
-
-            await wait(GAP_AFTER_TITLE);
-            if (token !== runToken) return;
-
-            await typeParagraph(data, token);
-            if (token !== runToken) return;
-
-            data.slide.classList.add("typing-done");
-
-            await wait(WAIT_AFTER_TYPING_MS);
-            if (token !== runToken) return;
-
-            currentIndex = (index + 1) % slideData.length;
-            runSlide(currentIndex);
+            data.p.textContent += ch;
+            await wait(PARAGRAPH_SPEED);
         }
+    }
 
+    async function runSlide(index) {
+        const token = ++runToken;
+        const data = slideData[index];
+
+        // Title pops up immediately with the slide (untouched)
+        slides.forEach((s, i) => {
+            s.classList.toggle("active", i === index);
+            s.classList.remove("typing-done");
+        });
+        setDashboard(dashboards[index] ? index : (dashboards.length ? 0 : -1));
+
+        // Only clear & type the paragraph
+        if (data.p) data.p.textContent = "";
+
+        await typeParagraph(data, token);
+        if (token !== runToken) return;
+
+        data.slide.classList.add("typing-done");
+
+        // Wait 3 seconds after paragraph finishes typing
+        await wait(WAIT_AFTER_TYPING_MS);
+        if (token !== runToken) return;
+
+        currentIndex = (index + 1) % slideData.length;
         runSlide(currentIndex);
-    })();
-    </script>
+    }
+
+    runSlide(currentIndex);
+})();
+</script>
 
     <!-- SCROLL REVEAL & FORM SUBMISSION SCRIPT -->
     <script>
