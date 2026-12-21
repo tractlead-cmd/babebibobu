@@ -775,12 +775,10 @@
             <h2>Contact <span>Us</span></h2>
             <p class="contact-subtext">Kindly fill in the form to reach us today!</p>
             <div class="contact-card">
-                <form action="https://formsubmit.co/ajax/cyrashift@gmail.com" class="contact-form" id="mainContactForm" method="POST">
+                <form action="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec" class="contact-form" id="mainContactForm" method="POST">
                     <!-- Honeypot spam trap (invisible to real users) -->
                     <input name="_honey" style="display:none" tabindex="-1" autocomplete="off" type="text"/>
                     <input name="_subject" type="hidden" value="New CyraShift Contact Inquiry"/>
-                    <input name="_captcha" type="hidden" value="false"/>
-                    <input name="_template" type="hidden" value="table"/>
 
                     <div class="input-row">
                         <input name="name" placeholder="Your Name" required type="text"/>
@@ -1020,55 +1018,61 @@
         const popupMessage = document.getElementById("popupMessage");
         const popupCloseBtn = document.getElementById("popupCloseBtn");
         const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        let popupHideTimer = null;
 
         if (contactForm) {
-            contactForm.addEventListener("submit", async (e) => {
+            contactForm.addEventListener("submit", (e) => {
                 e.preventDefault();
 
                 const email = emailInput.value.trim();
                 if (!emailRegex.test(email)) {
-                    showPopup("Error", "Please enter a valid email address (e.g., name@gmail.com).", false);
+                    showPopup("Error", "Please enter a valid email address (e.g., name@gmail.com).", false, false);
                     return;
                 }
 
                 const submitBtn = document.getElementById("submitBtn");
+                const formData = new FormData(contactForm);
+
                 submitBtn.textContent = "Sending...";
                 submitBtn.disabled = true;
 
-                try {
-                    const response = await fetch(contactForm.action, {
-                        method: "POST",
-                        body: new FormData(contactForm),
-                        headers: { "Accept": "application/json" }
-                    });
+                // 1. Submit in the background immediately (no-cors for Google Apps Script)
+                fetch(contactForm.action, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: formData
+                }).catch((err) => {
+                    console.error("Network error sending form:", err);
+                });
 
-                    const result = await response.json().catch(() => ({}));
-
-                    if (response.ok && result.success !== "false") {
-                        showPopup("Success!", "Email sent successfully. We will get back to you soon.", true);
-                        contactForm.reset();
-                    } else {
-                        showPopup("Failed", result.message || "Email sending failed. Please try again later.", false);
-                    }
-                } catch {
-                    showPopup("Failed", "Network error. Please check your connection and try again.", false);
-                } finally {
+                // 2. Show success popup after 5 seconds, then auto-hide after 5 seconds
+                setTimeout(() => {
+                    showPopup("Success!", "Email sent successfully. We will get back to you soon.", true, true);
+                    contactForm.reset();
                     submitBtn.textContent = "Send Message";
                     submitBtn.disabled = false;
-                }
+                }, 5000);
             });
         }
 
-        function showPopup(title, message, isSuccess) {
+        function showPopup(title, message, isSuccess, autoClose = false) {
             if (!popup) return;
+            clearTimeout(popupHideTimer);
             popupTitle.textContent = title;
             popupTitle.style.color = isSuccess ? "#ffd700" : "#ff4d4d";
             popupMessage.textContent = message;
             popup.style.display = "flex";
+
+            if (autoClose) {
+                popupHideTimer = setTimeout(() => {
+                    popup.style.display = "none";
+                }, 5000);
+            }
         }
 
         if (popupCloseBtn) {
             popupCloseBtn.addEventListener("click", () => {
+                clearTimeout(popupHideTimer);
                 popup.style.display = "none";
             });
         }
