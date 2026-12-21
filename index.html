@@ -2481,71 +2481,119 @@
             });
         }
 
-        const contactForm = document.getElementById("mainContactForm");
-        const emailInput = document.getElementById("userEmail");
-        const popup = document.getElementById("formPopup");
-        const popupTitle = document.getElementById("popupTitle");
-        const popupMessage = document.getElementById("popupMessage");
-        const popupCloseBtn = document.getElementById("popupCloseBtn");
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        let popupHideTimer = null;
 
-        if (contactForm) {
-            contactForm.addEventListener("submit", (e) => {
-                e.preventDefault();
+<script>
+    const contactForm = document.getElementById("mainContactForm");
+    const emailInput = document.getElementById("userEmail");
+    const popup = document.getElementById("formPopup");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupMessage = document.getElementById("popupMessage");
+    const popupCloseBtn = document.getElementById("popupCloseBtn");
+    const submitBtn = document.getElementById("submitBtn");
 
-                const email = emailInput.value.trim();
-                if (!emailRegex.test(email)) {
-                    showPopup("Error", "Please enter a valid email address (e.g., name@cyrashift.com).", false, false);
-                    return;
-                }
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-                const submitBtn = document.getElementById("submitBtn");
-                const formData = new FormData(contactForm);
+    let popupHideTimer = null;
 
-                submitBtn.textContent = "Sending...";
-                submitBtn.disabled = true;
+    // CONTACT FORM SUBMISSION
+    if (contactForm) {
+        contactForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
 
-                // 1. Submit in the background immediately (no-cors for Google Apps Script)
-                fetch(contactForm.action, {
+            const email = emailInput.value.trim();
+
+            // Validate email address
+            if (!emailRegex.test(email)) {
+                showPopup(
+                    "Error",
+                    "Please enter a valid email address.",
+                    false,
+                    false
+                );
+                return;
+            }
+
+            // Collect form data
+            const formData = new FormData(contactForm);
+            const payload = new URLSearchParams();
+
+            // Convert form data to URL-encoded format
+            for (const [key, value] of formData.entries()) {
+                payload.append(key, value);
+            }
+
+            // Disable button while sending
+            submitBtn.textContent = "Sending...";
+            submitBtn.disabled = true;
+
+            try {
+                // Send form data to Google Apps Script
+                await fetch(contactForm.action, {
                     method: "POST",
                     mode: "no-cors",
-                    body: formData
-                }).catch((err) => {
-                    console.error("Network error sending form:", err);
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                    },
+                    body: payload.toString()
                 });
 
-                // 2. Show success popup after 5 seconds, then auto-hide after 5 seconds
-                setTimeout(() => {
-                    showPopup("Success!", "Email sent successfully. We will get back to you soon.", true, true);
-                    contactForm.reset();
-                    submitBtn.textContent = "Send Message";
-                    submitBtn.disabled = false;
-                }, 5000);
-            });
-        }
+                // Show confirmation
+                showPopup(
+                    "Success!",
+                    "Your message has been submitted successfully. We will get back to you soon.",
+                    true,
+                    true
+                );
 
-        function showPopup(title, message, isSuccess, autoClose = false) {
-            if (!popup) return;
-            clearTimeout(popupHideTimer);
-            popupTitle.textContent = title;
-            popupTitle.style.color = isSuccess ? "#ffd700" : "#ff4d4d";
-            popupMessage.textContent = message;
-            popup.style.display = "flex";
+                // Clear form
+                contactForm.reset();
 
-            if (autoClose) {
-                popupHideTimer = setTimeout(() => {
-                    popup.style.display = "none";
-                }, 5000);
+            } catch (error) {
+                console.error("Form submission error:", error);
+
+                showPopup(
+                    "Error",
+                    "Something went wrong. Please try again.",
+                    false,
+                    false
+                );
+
+            } finally {
+                // Restore submit button
+                submitBtn.textContent = "Send Message";
+                submitBtn.disabled = false;
             }
-        }
+        });
+    }
 
-        if (popupCloseBtn) {
-            popupCloseBtn.addEventListener("click", () => {
-                clearTimeout(popupHideTimer);
+    // POPUP MESSAGE FUNCTION
+    function showPopup(title, message, isSuccess, autoClose = false) {
+        if (!popup) return;
+
+        clearTimeout(popupHideTimer);
+
+        popupTitle.textContent = title;
+        popupTitle.style.color = isSuccess ? "#ffd700" : "#ff4d4d";
+        popupMessage.textContent = message;
+
+        popup.style.display = "flex";
+
+        if (autoClose) {
+            popupHideTimer = setTimeout(() => {
                 popup.style.display = "none";
-            });
+            }, 5000);
         }
+    }
+
+    // CLOSE POPUP BUTTON
+    if (popupCloseBtn) {
+        popupCloseBtn.addEventListener("click", () => {
+            clearTimeout(popupHideTimer);
+            popup.style.display = "none";
+        });
+    }
+</script>
+
     </script>
 
     <!-- CUSTOM CURSOR SCRIPT -->
