@@ -1073,13 +1073,15 @@
                     submitBtn.disabled = true;
                 }
 
+                // Use URLSearchParams so Google Apps Script reliably populates e.parameter
                 const formData = new FormData(contactForm);
+                const payload = new URLSearchParams(formData);
 
                 // 1. Submit in the background immediately (no-cors for Google Apps Script)
                 fetch(contactForm.action, {
                     method: "POST",
                     mode: "no-cors",
-                    body: formData
+                    body: payload
                 }).catch((err) => {
                     console.error("Network error sending form:", err);
                 });
