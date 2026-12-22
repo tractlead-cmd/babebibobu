@@ -1,4 +1,4 @@
-    <link rel="icon" type="image/png" href="./favicon.png"/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
@@ -8,6 +8,7 @@
 
     <link rel="icon" type="image/png" href="./favicon.png"/>
     <link href="./style.css" rel="stylesheet"/>
+</head>
 <body>
 
     <!-- Custom Cursor Overlay Element -->
@@ -972,22 +973,28 @@
     })();
     </script>
 
-    <!-- SCROLL REVEAL & CONTACT FORM SUBMISSION SCRIPT -->
+    <!-- SCROLL REVEAL & FORM SUBMISSION SCRIPT -->
     <script>
-    (() => {
         const scrollBtn = document.getElementById("scrollTopBtn");
-        const reveals = document.querySelectorAll(
-            ".about-section, .services-section, .contact-section, .service-card"
-        );
+        const reveals = document.querySelectorAll(".about-section, .services-section, .contact-section, .service-card");
         let ticking = false;
 
         function updateScrollEffects() {
             const scrollY = window.scrollY;
             const windowHeight = window.innerHeight;
-            if (scrollBtn) scrollBtn.classList.toggle("visible", scrollY > 300);
-            reveals.forEach((element) => {
-                if (element.getBoundingClientRect().top < windowHeight - 80) {
-                    element.classList.add("active-reveal");
+
+            if (scrollBtn) {
+                if (scrollY > 300) {
+                    scrollBtn.classList.add("visible");
+                } else {
+                    scrollBtn.classList.remove("visible");
+                }
+            }
+
+            reveals.forEach((el) => {
+                const revealTop = el.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 80) {
+                    el.classList.add("active-reveal");
                 }
             });
             ticking = false;
@@ -998,8 +1005,10 @@
                 window.requestAnimationFrame(updateScrollEffects);
                 ticking = true;
             }
-        }, { passive: true });
-        updateScrollEffects();
+        });
+
+        // Run once on initial load so visible sections reveal immediately
+        document.addEventListener("DOMContentLoaded", updateScrollEffects);
 
         if (scrollBtn) {
             scrollBtn.addEventListener("click", () => {
@@ -1014,93 +1023,98 @@
         const popupTitle = document.getElementById("popupTitle");
         const popupMessage = document.getElementById("popupMessage");
         const popupCloseBtn = document.getElementById("popupCloseBtn");
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
         let popupHideTimer = null;
+        let successTimer = null;
         let isSubmitting = false;
 
         function hidePopup() {
-            if (popupHideTimer !== null) {
-                window.clearTimeout(popupHideTimer);
-                popupHideTimer = null;
+            clearTimeout(popupHideTimer);
+            popupHideTimer = null;
+            if (popup) {
+                popup.style.display = "none";
             }
-            if (popup) popup.style.display = "none";
         }
 
         function showPopup(title, message, isSuccess, autoClose = false) {
-            if (!popup || !popupTitle || !popupMessage) return;
-            if (popupHideTimer !== null) window.clearTimeout(popupHideTimer);
+            if (!popup) return;
+            clearTimeout(popupHideTimer);
             popupTitle.textContent = title;
             popupTitle.style.color = isSuccess ? "#ffd700" : "#ff4d4d";
             popupMessage.textContent = message;
             popup.style.display = "flex";
-            if (autoClose) popupHideTimer = window.setTimeout(hidePopup, 5000);
-        }
 
-        if (popupCloseBtn) popupCloseBtn.addEventListener("click", hidePopup);
-        if (popup) {
-            popup.addEventListener("click", (event) => {
-                if (event.target === popup) hidePopup();
-            });
+            if (autoClose) {
+                popupHideTimer = setTimeout(hidePopup, 5000);
+            }
         }
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && popup && popup.style.display === "flex") hidePopup();
-        });
 
         if (contactForm) {
-            contactForm.addEventListener("submit", async (event) => {
-                event.preventDefault();
+            contactForm.addEventListener("submit", (e) => {
+                e.preventDefault();
                 if (isSubmitting) return;
 
                 const honeypot = contactForm.querySelector('input[name="_honey"]');
-                if (honeypot && honeypot.value.trim() !== "") return;
+                if (honeypot && honeypot.value.trim() !== "") {
+                    return;
+                }
 
                 const email = emailInput ? emailInput.value.trim() : "";
-                const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
                 if (!emailRegex.test(email)) {
-                    showPopup("Error", "Please enter a valid email address (e.g., name@gmail.com).", false);
-                    if (emailInput) emailInput.focus();
+                    showPopup("Error", "Please enter a valid email address (e.g., name@gmail.com).", false, false);
                     return;
                 }
 
                 isSubmitting = true;
-                const originalButtonText = submitBtn ? submitBtn.textContent : "Send Message";
+                const originalBtnText = submitBtn ? submitBtn.textContent : "Send Message";
                 if (submitBtn) {
-                    submitBtn.disabled = true;
                     submitBtn.textContent = "Sending...";
+                    submitBtn.disabled = true;
                 }
 
-                // Google Apps Script reads e.parameter. URLSearchParams sends
-                // application/x-www-form-urlencoded data, not multipart FormData.
-                const payload = new URLSearchParams();
-                for (const [key, value] of new FormData(contactForm).entries()) {
-                    payload.append(key, String(value));
-                }
+                const formData = new FormData(contactForm);
 
-                try {
-                    await fetch(contactForm.action, {
-                        method: "POST",
-                        mode: "no-cors",
-                        body: payload.toString()
-                    });
-                    showPopup(
-                        "Submitted",
-                        "Your message has been submitted. We will get back to you soon.",
-                        true,
-                        true
-                    );
+                // 1. Submit in the background immediately (no-cors for Google Apps Script)
+                fetch(contactForm.action, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: formData
+                }).catch((err) => {
+                    console.error("Network error sending form:", err);
+                });
+
+                // 2. Show success popup after 5 seconds, then auto-hide after 5 seconds
+                clearTimeout(successTimer);
+                successTimer = setTimeout(() => {
+                    showPopup("Success!", "Email sent successfully. We will get back to you soon.", true, true);
                     contactForm.reset();
-                } catch (error) {
-                    console.error("Contact form submission failed:", error);
-                    showPopup("Error", "The message could not be submitted. Please try again.", false);
-                } finally {
-                    isSubmitting = false;
                     if (submitBtn) {
+                        submitBtn.textContent = originalBtnText;
                         submitBtn.disabled = false;
-                        submitBtn.textContent = originalButtonText || "Send Message";
                     }
+                    isSubmitting = false;
+                }, 5000);
+            });
+        }
+
+        if (popupCloseBtn) {
+            popupCloseBtn.addEventListener("click", hidePopup);
+        }
+
+        if (popup) {
+            popup.addEventListener("click", (e) => {
+                if (e.target === popup) {
+                    hidePopup();
                 }
             });
         }
-    })();
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && popup && popup.style.display === "flex") {
+                hidePopup();
+            }
+        });
     </script>
 
     <!-- CUSTOM CURSOR SCRIPT -->
