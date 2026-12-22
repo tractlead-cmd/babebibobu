@@ -1965,7 +1965,7 @@ button:hover ~ .custom-cursor {
         0 0 15px rgba(255,215,0,0.25),
         0 0 35px rgba(255,215,0,0.10);
     transition: all 0.35s ease;
-   pointer-events: none;
+    pointer-events: none;
 }
 
 .hero-button-wrap:hover .browse-db-btn,
@@ -4754,3 +4754,68 @@ p {
     }
 }
 
+/* ==========================================================================
+   CONTACT FORM POPUP OVERLAY (5s auto-dismiss controlled by JS)
+   ========================================================================== */
+.contact-card {
+    position: relative;
+    z-index: 2;
+}
+
+.popup-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: none; /* JS sets this to "flex" on submit */
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(5, 5, 5, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 32px;
+}
+
+.popup-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 28px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(28, 28, 28, 0.98), rgba(14, 14, 14, 0.98));
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.popup-card h3 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #ffd700;
+}
+
+.popup-card p {
+    margin: 0 0 22px;
+    color: #e2e2e2;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#popupCloseBtn {
+    min-width: 110px;
+    height: 44px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 12px;
+    background: #ffd700;
+    color: #111;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .popup-overlay {
+        border-radius: 20px;
+        padding: 16px;
+    }
+}
