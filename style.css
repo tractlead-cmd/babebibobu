@@ -4839,3 +4839,14 @@ p {
     opacity: 1;
     transform: scale(1.04);
 }
+
+/* Opt-in full-color logos (e.g., RE/MAX) */
+.trust-logo-img.trust-logo-color {
+    filter: none;
+    opacity: 0.95;
+}
+
+.trust-logo:hover .trust-logo-img.trust-logo-color {
+    opacity: 1;
+    transform: scale(1.04);
+}
