@@ -1121,8 +1121,8 @@
                 let rafId = null;
 
                 // Tuned for high density without GPU tearing/flicker
-                const STAR_MAX_COUNT = 550;
-                const STAR_MIN_COUNT = 260;
+                const STAR_MAX_COUNT = 800;
+                const STAR_MIN_COUNT = 500;
                 const STAR_DENSITY_DIVISOR = 2600;
                 const SPARKLE_BASE_SIZE = 1.25;
                 const SPARKLE_SIZE_RANGE = 0.95;
@@ -1189,8 +1189,8 @@
 
                 function spawnShootingStar(now) {
                     const fromLeft = Math.random() < 0.5;
-                    const vx = (fromLeft ? 1 : -1) * (420 + Math.random() * 220); // px/sec
-                    const vy = 120 + Math.random() * 110; // px/sec
+                    const vx = (fromLeft ? 1 : -1) * (380 + Math.random() * 220); // px/sec
+                    const vy = 100 + Math.random() * 110; // px/sec
                     const targetDistance = Math.max(400, width * 0.85);
                     shootingStars.push({
                         x: fromLeft ? -40 : width + 40,
