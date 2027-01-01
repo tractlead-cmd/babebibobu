@@ -4824,20 +4824,21 @@ p {
    TRUSTED BY GROWING BUSINESSES — CAROUSEL LOGO IMAGES
    ========================================================================== */
 .trust-logo-img {
-    max-width: 82%;
-    max-height: 48px;
+    max-width: 86%;
+    max-height: 60px;          /* bumped up from 48px */
     width: auto;
     height: auto;
     object-fit: contain;
     filter: brightness(0) invert(1);
     opacity: 0.78;
+    transform: scale(var(--logo-scale, 1));
     transition: opacity 0.3s ease, transform 0.3s ease;
     display: block;
 }
 
 .trust-logo:hover .trust-logo-img {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(calc(var(--logo-scale, 1) * 1.05));
 }
 
 /* Opt-in full-color logos (e.g., RE/MAX) */
@@ -4848,5 +4849,5 @@ p {
 
 .trust-logo:hover .trust-logo-img.trust-logo-color {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(calc(var(--logo-scale, 1) * 1.05));
 }
