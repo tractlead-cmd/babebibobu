@@ -25,14 +25,19 @@
             overflow-x: clip;
         }
 
-        /* ANIMATED STARFIELD BACKGROUND */
+        /* ANIMATED STARFIELD BACKGROUND - GPU LAYER ISOLATED TO FIX GLITCHES/BLINKING */
         .db-starfield {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             z-index: 0;
             pointer-events: none;
+            display: block;
+            transform: translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+            contain: strict;
         }
 
         .db-page > *:not(.db-starfield):not(.db-popup-backdrop) {
@@ -48,8 +53,10 @@
             z-index: 1000;
             width: 100%;
             background: rgba(8,8,8,0.92);
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(224,174,42,0.28);
+            transform: translateZ(0);
         }
 
         .db-header-inner {
@@ -1098,55 +1105,56 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            // 0. ANIMATED STARFIELD (EXTRA-DENSE SMALL 4-POINT STARS + DUST + SHOOTING STARS)
+            // 0. OPTIMIZED, GLITCH-FREE ANIMATED STARFIELD
             (function initStarfield() {
                 const canvas = document.getElementById("dbStarfield");
                 if (!canvas) return;
                 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-                const ctx = canvas.getContext("2d");
+                const ctx = canvas.getContext("2d", { alpha: true });
                 let width = 0;
                 let height = 0;
                 let stars = [];
                 let shootingStars = [];
                 let lastShot = 0;
+                let lastTime = performance.now();
+                let rafId = null;
 
-                // STAR TUNING:
-                const STAR_MAX_COUNT = 1500;
-                const STAR_MIN_COUNT = 650;
-                const STAR_DENSITY_DIVISOR = 1100;
-                const SPARKLE_BASE_SIZE = 1.08;
-                const SPARKLE_SIZE_RANGE = 0.9;
-                const DUST_BASE_SIZE = 0.35;
-                const DUST_SIZE_RANGE = 0.55;
+                // Tuned for high density without GPU tearing/flicker
+                const STAR_MAX_COUNT = 550;
+                const STAR_MIN_COUNT = 260;
+                const STAR_DENSITY_DIVISOR = 2600;
+                const SPARKLE_BASE_SIZE = 1.25;
+                const SPARKLE_SIZE_RANGE = 0.95;
+                const DUST_BASE_SIZE = 0.45;
+                const DUST_SIZE_RANGE = 0.65;
 
+                // Inline 4-point star path without save()/restore() overhead
                 function drawFourPointStar(x, y, outerR, innerR, rotation) {
-                    const spikes = 4;
-                    ctx.save();
-                    ctx.translate(x, y);
-                    ctx.rotate(rotation);
+                    const cos = Math.cos(rotation);
+                    const sin = Math.sin(rotation);
                     ctx.beginPath();
-
-                    for (let i = 0; i < spikes * 2; i++) {
-                        const radius = i % 2 === 0 ? outerR : innerR;
-                        const angle = (i * Math.PI) / spikes;
-                        const px = Math.cos(angle) * radius;
-                        const py = Math.sin(angle) * radius;
+                    for (let i = 0; i < 8; i++) {
+                        const r = i % 2 === 0 ? outerR : innerR;
+                        const a = i * (Math.PI / 4);
+                        const lx = Math.cos(a) * r;
+                        const ly = Math.sin(a) * r;
+                        const px = x + (lx * cos - ly * sin);
+                        const py = y + (lx * sin + ly * cos);
                         if (i === 0) ctx.moveTo(px, py);
                         else ctx.lineTo(px, py);
                     }
-
                     ctx.closePath();
                     ctx.fill();
-                    ctx.restore();
                 }
 
                 function resize() {
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    // Cap DPR at 1.5 for smoother compositing and zero tearing
+                    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
                     width = window.innerWidth;
                     height = window.innerHeight;
-                    canvas.width = Math.floor(width * dpr);
-                    canvas.height = Math.floor(height * dpr);
+                    canvas.width = Math.max(1, Math.floor(width * dpr));
+                    canvas.height = Math.max(1, Math.floor(height * dpr));
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
                     const count = Math.min(
@@ -1156,8 +1164,8 @@
 
                     stars = Array.from({ length: count }, (_, i) => {
                         const dir = i % 2 === 0 ? 1 : -1;
-                        const speed = (0.06 + Math.random() * 0.14) * dir;
-                        const isGold = Math.random() < 0.36;
+                        const speed = (6 + Math.random() * 10) * dir; // pixels per second
+                        const isGold = Math.random() < 0.38;
                         const isSparkle = isGold || Math.random() < 0.42;
                         return {
                             x: Math.random() * width,
@@ -1169,48 +1177,57 @@
                             alpha: 0.45 + Math.random() * 0.55,
                             phase: Math.random() * Math.PI * 2,
                             rotation: Math.random() * Math.PI,
-                            spin: (Math.random() - 0.5) * 0.005,
+                            spin: (Math.random() - 0.5) * 0.35,
                             shape: isSparkle ? "sparkle" : "dot",
                             gold: isGold
                         };
                     });
+
+                    // Reset any stalled shooting stars on resize
+                    shootingStars = [];
                 }
 
-
                 function spawnShootingStar(now) {
-                const fromLeft = Math.random() < 0.5;
-                const vx = (fromLeft ? 1 : -1) * (7.5 + Math.random() * 4.5);
-                const targetDistance = width * 0.75; // 3/4 of the screen width
-
-                shootingStars.push({
-                x: fromLeft ? -30 : width + 30,
-                y: Math.random() * height * 0.55,
-                vx,
-                vy: 2.2 + Math.random() * 2.2,
-                life: 0,
-                maxLife: targetDistance / Math.abs(vx)
-                });
-                lastShot = now;
+                    const fromLeft = Math.random() < 0.5;
+                    const vx = (fromLeft ? 1 : -1) * (420 + Math.random() * 220); // px/sec
+                    const vy = 120 + Math.random() * 110; // px/sec
+                    const targetDistance = Math.max(400, width * 0.85);
+                    shootingStars.push({
+                        x: fromLeft ? -40 : width + 40,
+                        y: Math.random() * height * 0.52,
+                        vx,
+                        vy,
+                        life: 0,
+                        maxLife: targetDistance / Math.abs(vx) // seconds
+                    });
+                    lastShot = now;
                 }
 
                 function frame(now) {
+                    // Clamp dt so tab switching never freezes or glitches comets
+                    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+                    lastTime = now;
+
+                    // Cleanly clear entire canvas buffer
                     ctx.clearRect(0, 0, width, height);
 
-                    for (const s of stars) {
-                        s.x += s.speed;
+                    // Draw stars
+                    for (let i = 0; i < stars.length; i++) {
+                        const s = stars[i];
+                        s.x += s.speed * dt;
                         if (s.x > width + 12) s.x = -12;
                         if (s.x < -12) s.x = width + 12;
 
-                        s.rotation += s.spin;
+                        s.rotation += s.spin * dt;
                         const twinkle = 0.65 + 0.35 * Math.sin(now * 0.0022 + s.phase);
                         const currentAlpha = s.alpha * twinkle;
 
                         ctx.fillStyle = s.gold
-                            ? `rgba(246, 196, 59, ${currentAlpha})`
-                            : `rgba(255, 255, 255, ${currentAlpha * 0.85})`;
+                            ? `rgba(246, 196, 59, ${currentAlpha.toFixed(3)})`
+                            : `rgba(255, 255, 255, ${(currentAlpha * 0.85).toFixed(3)})`;
 
                         if (s.shape === "sparkle") {
-                            drawFourPointStar(s.x, s.y, s.r * 1.4, s.r * 0.28, s.rotation);
+                            drawFourPointStar(s.x, s.y, s.r * 1.45, s.r * 0.3, s.rotation);
                         } else {
                             ctx.beginPath();
                             ctx.arc(s.x, s.y, s.r * 0.55, 0, Math.PI * 2);
@@ -1218,21 +1235,35 @@
                         }
                     }
 
-                    if (now - lastShot > 2000 + Math.random() * 2400 && shootingStars.length < 3) {
+                    // Spawn shooting stars smoothly
+                    if (now - lastShot > 2200 + Math.random() * 2400 && shootingStars.length < 2) {
                         spawnShootingStar(now);
                     }
 
-                    shootingStars = shootingStars.filter((st) => {
-                        st.x += st.vx;
-                        st.y += st.vy;
-                        st.life += 1;
+                    // Draw shooting stars (comets)
+                    for (let i = shootingStars.length - 1; i >= 0; i--) {
+                        const st = shootingStars[i];
+                        st.x += st.vx * dt;
+                        st.y += st.vy * dt;
+                        st.life += dt;
 
-                        const alpha = Math.sin((st.life / st.maxLife) * Math.PI);
-                        const tailX = st.x - st.vx * 10;
-                        const tailY = st.y - st.vy * 10;
+                        if (
+                            st.life >= st.maxLife ||
+                            st.x < -160 ||
+                            st.x > width + 160 ||
+                            st.y > height + 160
+                        ) {
+                            shootingStars.splice(i, 1);
+                            continue;
+                        }
+
+                        const progress = st.life / st.maxLife;
+                        const alpha = Math.max(0, Math.sin(progress * Math.PI));
+                        const tailX = st.x - st.vx * 0.16;
+                        const tailY = st.y - st.vy * 0.16;
 
                         const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
-                        grad.addColorStop(0, `rgba(255, 225, 122, ${alpha})`);
+                        grad.addColorStop(0, `rgba(255, 225, 122, ${alpha.toFixed(3)})`);
                         grad.addColorStop(1, "rgba(255, 225, 122, 0)");
 
                         ctx.beginPath();
@@ -1240,20 +1271,36 @@
                         ctx.lineTo(tailX, tailY);
                         ctx.strokeStyle = grad;
                         ctx.lineWidth = 2.0;
+                        ctx.lineCap = "round";
                         ctx.stroke();
 
-                        ctx.fillStyle = `rgba(255, 236, 166, ${alpha})`;
-                        drawFourPointStar(st.x, st.y, 4.0, 0.8, now * 0.012);
+                        ctx.fillStyle = `rgba(255, 236, 166, ${alpha.toFixed(3)})`;
+                        drawFourPointStar(st.x, st.y, 4.2, 0.85, now * 0.008);
+                    }
 
-                        return st.life < st.maxLife;
-                    });
-
-                    requestAnimationFrame(frame);
+                    rafId = requestAnimationFrame(frame);
                 }
 
+                // Pause cleanly when tab is hidden so comets never pile up or blink on return
+                document.addEventListener("visibilitychange", function () {
+                    if (document.hidden) {
+                        if (rafId) cancelAnimationFrame(rafId);
+                        rafId = null;
+                    } else {
+                        lastTime = performance.now();
+                        shootingStars = [];
+                        if (!rafId) rafId = requestAnimationFrame(frame);
+                    }
+                });
+
+                let resizeTimer = null;
+                window.addEventListener("resize", function () {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(resize, 120);
+                });
+
                 resize();
-                window.addEventListener("resize", resize);
-                requestAnimationFrame(frame);
+                rafId = requestAnimationFrame(frame);
             })();
 
             // 1. REUSABLE SVG ICONS
